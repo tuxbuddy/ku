@@ -1,131 +1,20 @@
 {
-  "$comment": "跨仓版本清单 —— 站点版本页的单一真相源。每个条目记录一次发布的三仓版本号、上游基线与亮点；逐仓的详细变更在各自仓的 CHANGELOG.md 里，本文件不复制，避免漂移。",
   "releases": [
     {
-      "version": "v0.5.3",
-      "date": "2026-12-25",
-      "upstreamBaseline": "v4.3.3.0",
+      "version": "v0.6.0",
+      "date": "2026-12-27",
       "repos": {
-        "service": "v0.5.3",
-        "frontend": "v0.5.3",
-        "site": "v0.5.3",
-        "go": "go/v0.7.0"
+        "service": "v0.6.0",
+        "frontend": "v0.6.0",
+        "go": "go/v0.10.0",
+        "site": "v0.6.0"
       },
-      "summary": "依赖升级与观察凭据资源树版本：oekit 升至站点 latest 并清理 kitexotel 弃用接口，观察凭据新增 Deployment 归属的资源树查询，Go SDK 同步支持。",
+      "summary": "KuBuddy 迁至 tuxbuddy。服务端镜像内置控制台，新实例使用独立空库。Go SDK 提供按 UID 校验的工作负载树和事件查询。",
       "highlights": [
-        "依赖：oekit/pkg 升至 v0.90.0、hertz v0.22.3、kitex v0.14.1、kitexotel v0.7.20、nns v0.18.0；kitexotel 的弃用 tracing options 迁移为 tracing suite；k8s.io/* 升至 v0.38.0 并接入 Helm fork，解除 #77 阻塞。",
-        "观察凭据：scope.resources 可按需放行 replicasets、pods、events 与 services；ReplicaSet/Pod/Event 只按 ownerReference / involvedObject 收敛到目标 Deployment，Service 按 Pod 选择器归属且排除共享其它工作负载的 Service。name 为精确过滤，支持分页，过滤后总量上限 1000 条，Pod 每 Deployment 上限 100 个。",
-        "脱敏与兼容：资源树只返回核对所需字段，不返回 sidecar、env、volume、secret 引用或原始对象；旧策略不写 resources 时保持 deployments-only。Go SDK 的离线签发工具与默认版本标识同步至 go/v0.7.0。",
-        "控制台与官网同轨至 v0.5.3；控制台沿用 v0.5.2 功能并合入非破坏性依赖更新。"
-      ]
-    },
-    {
-      "version": "v0.5.2",
-      "date": "2026-12-25",
-      "upstreamBaseline": "v4.3.3.0",
-      "repos": {
-        "service": "v0.5.2",
-        "frontend": "v0.5.2",
-        "site": "v0.5.2",
-        "go": "go/v0.5.1"
-      },
-      "summary": "审计 P2 批次修复版：服务端集中修复同步/DB/配置、备份、代理与流、Helm、部署与文档等 33 条 P2 缺陷；前端与官网同轨同步至 v0.5.2。",
-      "highlights": [
-        "同步与数据：PG DSN 按 libpq 转义口令并采纳 sslmode、MySQL/PG 设置 READ COMMITTED 隔离级别、全量同步失败退避并更新 lastClusterSync、归档范围收敛为 events、增量 MCP 变更广播补 kind/apiVersion 并剥离敏感字段、restart-full-sync 取消在途轮次、Nacos 方言覆盖后重算 SQLMode、优雅关停不写健康 error。",
-        "流与安全：/k8s-api 的 watch/follow 改为流式逐块透传（10 分钟上限）、19095 优雅关闭在飞长流与 WebSocket、三条 WS 通道入站帧上限 32KiB、日志流写超时、Helm Get 带 ctx 与 release 名校验、OIDC 背通道登出回退 idp_id_token。",
-        "备份与配置：导入 8 段改为先写库后记账、users 段恢复终端主题/过期时间/MFA 字段、导出段读取失败回 500、plan 回滚移除包级共享变量；部署模板去 runAsUser 0、镜像发布按 tag 检出、make docker 传 build-args、配置注释与文档纠偏。",
-        "前端与官网：版本号同轨至 v0.5.2（无新增代码改动，功能修复沿用 v0.5.1）；Go SDK 维持 go/v0.5.1。"
-      ]
-    },
-    {
-      "version": "v0.5.1",
-      "date": "2026-12-25",
-      "upstreamBaseline": "v4.3.3.0",
-      "repos": {
-        "service": "v0.5.1",
-        "frontend": "v0.5.1",
-        "site": "v0.5.1",
-        "go": "go/v0.5.1"
-      },
-      "summary": "审计修复版：集中修复服务端 13 条 P1、前端 39 条交互与契约缺陷、Go SDK 6 条客户端问题，以及官网部署脚本与文档的 5 条审计项。",
-      "highlights": [
-        "服务端：修复 openGauss 驱动与 DDL 目标、PostgreSQL/MySQL DSN 时区与安全参数、熔断器不再把请求取消计为集群故障；集群同步增加出站响应头超时与有界并发，Helm 市场每 30 分钟自动刷新。",
-        "服务端：RPC 面补齐账号状态与集群只读 RBAC 校验，19095 通道统一会话闸（黑名单/停用/过期），exec 与日志流成功会话落审计，备份导入/替换覆盖全部 9 个分区。",
-        "前端：修复 39 条审计缺陷，覆盖 38 类资源创建路由、MFA 强制绑定、多容器批量执行、角色授权与用户组绑定、备份导入导出字段映射、集群导入向导与发布工作流。",
-        "Go SDK：go/v0.5.1 修复 6 条契约投影与客户端正确性问题。",
-        "官网：修正发布守卫与部署清单一致性，接入指南与部署脚本同步硬化。"
-      ]
-    },
-    {
-      "version": "v0.5.0",
-      "date": "2026-12-24",
-      "upstreamBaseline": "v4.3.3.0",
-      "repos": {
-        "service": "v0.5.0",
-        "frontend": "v0.5.0",
-        "site": "v0.5.0",
-        "go": "go/v0.5.0"
-      },
-      "summary": "发布中心可以按服务独立核对 Deployment 与运行镜像。本版也更新了 OIDC 会话、配置加载和控制台健康诊断页。",
-      "highlights": [
-        "每个调用方可独立配置集群、命名空间、Deployment、容器和过期时间。支持凭据轮换，已有单条策略仍可使用。详见[服务间接入指南](/kubuddy/guide/sdk.html)。",
-        "Go SDK 可复用 NNS 发现客户端，按请求读取挂载凭据，区分目标缺失、采样过期、滚动中和镜像漂移。",
-        "OIDC 增加多受众校验，完善令牌续期、撤销与背通道登出。控制台更新了平台健康诊断页。",
-        "**升级前请检查启动配置。** 新版使用 `-config etc/config.yaml`，移除了旧参数、旧配置键与部分认证兼容逻辑。请先阅读[迁移清单](https://github.com/yi-nology/kubuddy-service/blob/v0.5.0/docs/upgrade-v0.5.0.md)。"
-      ]
-    },
-    {
-      "version": "v0.1.2",
-      "date": "2026-12-01",
-      "upstreamBaseline": "v4.3.3.0",
-      "repos": {
-        "service": "v0.1.2",
-        "frontend": "v0.1.2",
-        "site": "v0.1.2"
-      },
-      "summary": "服务端 IDL 按域拆分：删 namespace go kubuddy.model，拆成 14 个域级 IDL。零行为变化 —— 对外路由面 168 条逐条不变。",
-      "highlights": [
-        "服务端 IDL 按上游 Java 包维度（cn.kuboard.<域>.*）拆成 14 个域级 IDL，并删掉 namespace go kubuddy.model；struct 合计 316，与拆分前完全一致。",
-        "Go 包名随 IDL 文件名走（idl/<域>.thrift ⇒ package <域>），model/<域>/<域>.go 一一对应；手写代码按域迁移，仅两处起别名（仓内 pkg/<域> 同名改 pkgauth/pkgcluster；域名被局部变量遮蔽改 model_<域>）。",
-        "新增路由表 golden 门禁（168 条，golden 取自拆分前的路由树）：对外路由面逐条不变由测试钉死，不再靠读代码论证。",
-        "生成管线可复现：类型→域映射的真相源改成生成物本身，连续两次跑生成管线，生成物指纹逐字一致。",
-        "零行为变化已用差分台对打验证：拆分前构建 vs 拆分后构建，168 路由 / 43 步 CRUD / 81 验证用例 / 312 条 query / 819 条契约对拍全部 0 差异；原版 Java 对照组的差异集合与拆分前完全相同。"
-      ]
-    },
-    {
-      "version": "v0.1.1",
-      "date": "2026-12-01",
-      "upstreamBaseline": "v4.3.3.0",
-      "repos": {
-        "service": "v0.1.1",
-        "frontend": "v0.1.1",
-        "site": "v0.1.1"
-      },
-      "summary": "版本面归一：对外只报 KuBuddy 产品版本，备份导出的版本键改名 kubuddyVersion。",
-      "highlights": [
-        "诊断接口 platform.version 改报 KuBuddy 自己的产品版本；platform.productVersion 整键删除 —— 原版无此键，删掉后两侧键集完全一致。",
-        "备份导出的 metadata.kuboardVersion 改名 metadata.kubuddyVersion，值同样是本产品版本。",
-        "上游基线（Kuboard v4.3.3.0）退到发布元数据层：版本页「上游基线」字段与版本清单 upstreamBaseline 承载，服务端响应里不再出现。",
-        "差分台豁免分层：platform.version 走路径级豁免、备份两个版本键走存在性豁免；新增变异判据测试接入 CI（撤掉豁免必须立刻报出）。",
-        "修前端站点链接 /kubuddy/kubuddy/ 404：登录页版本号链接与「关于」页文档链接恢复可达。"
-      ]
-    },
-    {
-      "version": "v0.1.0",
-      "date": "2026-12-01",
-      "upstreamBaseline": "v4.3.3.0",
-      "repos": {
-        "service": "v0.1.0",
-        "frontend": "v0.1.0",
-        "site": "v0.1.0"
-      },
-      "summary": "首个发布版本：KuBuddy 三仓拆分完成，服务端 / 控制台 / 官网各自独立发版。",
-      "highlights": [
-        "品牌从 Kuboard 全面改为 KuBuddy：文案、Logo、默认头像全部本地化，运行时不再依赖外部 CDN。",
-        "版本号体系重构：产品版本（KuBuddy 自己的版本）与上游基线（Kuboard v4.3.3.0）语义分离，互不混淆。",
-        "三仓拆分：服务端（kubuddy-service）、控制台（kubuddy-frontend）、官网与部署清单（kubuddy）。",
-        "发布链路统一为 tag 驱动：打 tag 即发布，CHANGELOG 自动生成，版本一致性有门禁守。",
-        "对打契约原样保留：路径、表前缀、协议符号与上游 Kuboard v4 完全一致。"
+        "服务端、控制台、文档和 Go SDK 统一从 github.com/tuxbuddy 分发。",
+        "登录、权限、OIDC、配置与资源 API 统一使用 *.kubuddy.cn。首次启动必须提供新数据库和管理员口令。",
+        "观察策略采用显式授权数组。Fuxi 等服务可以读取指定部署的资源树，展开详情时再请求事件。",
+        "服务端在 MySQL 与 PostgreSQL 上通过同一套建库、审批与变更计划验证。"
       ]
     }
   ]

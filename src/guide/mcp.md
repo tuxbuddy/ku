@@ -107,7 +107,7 @@ Agent 调 `create_plan` 建计划，再用 `append_step_to_plan` 逐步追加。
 
 ### 4. 审计
 
-每次写操作落审计事件：`app_name=kuboard-server`、`client_kind=mcp`、
+每次写操作落审计事件：`app_name=kubuddy-server`、`client_kind=mcp`、
 `request_uri=/mcp/tools/<工具名>`，并带 `accessKeyId` ⇒ 可以按「哪把密钥、
 哪个会话」回查 Agent 到底做了什么。
 
@@ -116,7 +116,7 @@ Agent 调 `create_plan` 建计划，再用 `append_step_to_plan` 逐步追加。
 已执行（`APPLIED` / `PARTIAL_APPLIED`）的计划可以一键回滚：
 
 ```
-POST /api/mcp.kuboard.cn/v4/change-plans/{planId}/rollback
+POST /api/mcp.kubuddy.cn/v4/change-plans/{planId}/rollback
 ```
 
 只有计划所有者能回滚。`apply_k8s` 类型的步骤按**执行前快照**写回集群；
@@ -141,7 +141,7 @@ POST /api/mcp.kuboard.cn/v4/change-plans/{planId}/rollback
 
 ## 六、当前状态
 
-对打测试（与原版 Kuboard 同一套调用、同一个真实集群）的结论：
+对打测试（与原版 Kubuddy 同一套调用、同一个真实集群）的结论：
 
 - **协议层一致**：`initialize` / `tools/list` / `tools/call`、API Key 鉴权、开关语义、
   强制审批门禁与变更计划审批链路均可用；`tools/list` 的工具名、description、
@@ -151,7 +151,7 @@ POST /api/mcp.kuboard.cn/v4/change-plans/{planId}/rollback
   `patch_k8s` 等 PATCH 内容类型、`delete_collection` 的传播策略、`evict_pod` / `drain_node`
   的 force/grace/dryRun 透传、`restart_workload` 的注解键），单测钉住请求形态并在 k3s43
   真实集群活体验证 8 项；修复明细见服务端仓
-  [docs/ISSUES.md](https://github.com/yi-nology/kubuddy-service/blob/main/docs/ISSUES.md)。
+  [docs/ISSUES.md](https://github.com/tuxbuddy/kubuddy-service/blob/main/docs/ISSUES.md)。
 - **审批门禁不变**：写路径可用不等于可绕过审批 —— `requireApprovalForAgentWrites` 默认仍为
   `true`，开启时写工具对 Agent 不可见，所有变更仍须走「提议 → 审批 → 执行 → 审计 → 回滚」；
   只有显式关闭该开关，写工具才直接可见（仍受 RBAC 与审计约束）。

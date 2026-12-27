@@ -5,7 +5,7 @@
  * 为什么必须有这条门禁：站点部署在**子路径**（base = '/kubuddy/'），
  * 而 markdown 里的链接会被 markdown-it 输出成**原生 <a href>** ——
  * 框架不加工它 ⇒ 写 '/guide/x.html' 时浏览器解析成
- * https://yi-nology.github.io/guide/x.html（少一层前缀）⇒ **404**。
+ * https://tuxbuddy.github.io/guide/x.html（少一层前缀）⇒ **404**。
  *
  * 两条判据（两类链接的语义不同，不能同判）：
  *   A. 正文链接（markdown ](...) 与 HTML href="..."）：

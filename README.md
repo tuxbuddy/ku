@@ -1,68 +1,16 @@
-# KuBuddy 官网与文档
+# KuBuddy 文档与部署清单
 
-**KuBuddy** —— Kubernetes 多集群管控平台。
+[在线文档](https://tuxbuddy.github.io/kubuddy/) · [服务端](https://github.com/tuxbuddy/kubuddy-service) · [控制台](https://github.com/tuxbuddy/kubuddy-frontend) · [SDK](https://github.com/tuxbuddy/kubuddy-sdk)
 
-本仓是 KuBuddy 的官网 · 文档 · 版本页，以及 **K8s 部署清单**。
+使用 Node.js 22 和 Go。`data/releases.json` 维护公开发布记录，`data/recommended.json` 指定推荐组合。
 
-| 仓 | 内容 |
-| --- | --- |
-| [yi-nology/kubuddy-service](https://github.com/yi-nology/kubuddy-service) | Go 服务端 |
-| [yi-nology/kubuddy-frontend](https://github.com/yi-nology/kubuddy-frontend) | 控制台前端 |
-| [yi-nology/kubuddy-sdk](https://github.com/yi-nology/kubuddy-sdk) | Go SDK、观察授权工具与契约 |
-| **yi-nology/kubuddy**（本仓） | 官网 · 文档 · 版本页 · 部署清单 |
-
-线上地址：<https://yi-nology.github.io/kubuddy/>
-
-## 本地开发
-
-```bash
-npm install
-npm run dev            # http://localhost:8080/kubuddy/
+```sh
+npm ci
+npm run gen:changelog
+npm run build
+npm run check:published
 ```
 
-## 门禁
+最后一步检查三个组件的正式发布，并在独立 Go 模块编译 SDK 示例。设置 `KUBUDDY_SERVICE_DIR` 可跨仓核对服务版本和部署清单。部署模板位于 [deploy/k8s-home](deploy/k8s-home/README.md)。
 
-```bash
-npm run check:changelog   # 版本页与 data/releases.json 一致
-npm run check:links       # 站点内部链接（正文链接自带 base / 路由链接不带）
-npm run build             # 上面两项 + vuepress build
-```
-
-## 维护安装推荐
-
-`data/recommended.json` 分别固定服务端、控制台与 Go SDK 的安装版本。组件单独发布时，更新对应字段和安装说明，保留 `data/releases.json` 中的历史记录。
-
-- `npm run check:version` 在本地核对安装命令、镜像标签和下载链接。
-- `npm run check:published` 需要网络和 Go 1.26 或以上版本。它检查跨仓正式发布及下载文件，提取 `src/guide/sdk.md` 的所有 Go 代码块，在临时模块中使用指定 SDK 编译。示例应各自包含包声明和导入，函数名互不冲突。检查不会运行示例或访问集群。
-- 构建、部署及发版工作流都会执行这两项检查。`npm run build` 保留离线的版本与站内链接校验。
-
-## 版本页是生成物
-
-`data/releases.json` 是**跨仓版本矩阵**的单一真相源：
-
-```bash
-# 改 data/releases.json 后
-npm run gen:changelog     # 重新生成 src/changelog/*
-npm run check:changelog    # CI 校验
-```
-
-手改 `src/changelog/` 里的文件会在下一次生成时被覆盖 —— 这是有意的：
-版本矩阵手写三处（索引、详情、侧栏）必然漂移。
-
-## 链接纪律
-
-站点部署在**子路径**（base = `/kubuddy/`），两类链接语义不同，不能同判：
-
-- **正文链接**（markdown `](...)`、HTML `href`）：必须**自带 base**，如 `/kubuddy/guide/quickstart.html`；
-- **路由链接**（frontmatter `link:`、config 的 nav/sidebar `link:`）：必须**不含 base**，如 `/guide/quickstart.html`。
-
-`npm run check:links` 会把这两条都验一遍，外加「目标页面必须存在」。
-
-## 部署清单
-
-`deploy/` 下是 K8s 清单与脚本，路径不写死本机目录 ——
-详见[部署指南](https://yi-nology.github.io/kubuddy/guide/deploy.html)。
-
-## 许可
-
-MIT，见 [LICENSE](./LICENSE)。
+合并到 main 后发布到 GitHub Pages。网站标签与根目录的版本、生成的版本页一致。
