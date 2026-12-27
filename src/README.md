@@ -3,7 +3,7 @@ type: home
 title: 首页
 heroText: KuBuddy
 heroImage: /logo.svg
-tagline: Kubernetes 多集群管控平台，资源、权限、审计一处收敛，Agent 变更必经审批
+tagline: Kubernetes 多集群管控平台 · v0.6.1 仅限隔离试用，暂缓共享控制台
 actions:
   - text: 快速开始
     link: /guide/quickstart.html
@@ -30,7 +30,7 @@ features:
 ---
 
 
-<div class="home-punch"><strong>KuBuddy v0.6.1</strong> 提供包含控制台的服务端镜像。首次使用请准备独立空库，按需授权 Fuxi 等服务读取工作负载。</div>
+<div class="home-punch"><strong>KuBuddy v0.6.1</strong> 镜像内置同版控制台。请用独立空库和测试集群，先阅读<a href="/ku/guide/versions.html">版本限制和回切说明</a>。</div>
 
 <div class="home-links">
   <a class="chip" href="/ku/guide/quickstart.html">快速开始</a>

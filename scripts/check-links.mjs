@@ -161,6 +161,24 @@ for (const file of mdFiles) {
   }
 }
 
+// 旧版控制台直达这些页面。Pages 的项目子路径不会经组织站的 404 页。
+for (const [path, target] of [
+  ['docs', 'guide/'],
+  ['v4/mcp', 'guide/mcp.html'],
+  ['zh/install/reverse-proxy', 'guide/deploy.html#二进制与反向代理'],
+]) {
+  const file = join(SRC, '.vuepress/public', path, 'index.html')
+  const html = existsSync(file) ? readFileSync(file, 'utf8') : ''
+  const url = base + target
+  const [page, heading] = target.split('#')
+  if (!html.includes(`content="0; url=${url}"`) || !html.includes(`<a href="${url}">`) || !bodyExists(page)) {
+    report(file, 0, url, '缺少旧版控制台入口、可点击链接或目标页面')
+  } else if (heading) {
+    const markdown = readFileSync(join(SRC, page.replace(/\.html$/, '.md')), 'utf8')
+    if (!markdown.split('\n').includes('## ' + heading)) report(file, 0, url, '目标小节已变更')
+  }
+}
+
 if (violations.length > 0) {
   console.error(`❌ 站点链接门禁未通过：${violations.length} 处问题`)
   for (const v of violations) {

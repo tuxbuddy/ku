@@ -1,5 +1,7 @@
 # 部署指南
 
+> **安装范围**　以下步骤供独立的测试环境验证。共享控制台暂缓，部署前请核对[版本、授权限制与回切方法](/ku/guide/versions.html)。
+
 ## 选择部署方式
 
 发布镜像 `ghcr.io/tuxbuddy/ku-service:v0.6.1` 支持 Linux amd64 和 arm64，内含同版本控制台。请按镜像摘要固定部署。二进制部署请校验 [服务端 v0.6.1](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.1) 和 [控制台 v0.6.1](https://github.com/tuxbuddy/ku-frontend/releases/tag/v0.6.1) 的下载文件。
