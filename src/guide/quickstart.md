@@ -15,30 +15,30 @@ KUBUDDY_ADMIN_DEFAULT_PASSWORD=<新建随机管理员密码，最多 72 字节>
 ```sh
 docker run --name kubuddy --env-file install.env \
   -p 127.0.0.1:9090:9090 -p 127.0.0.1:19095:19095 \
-  ghcr.io/tuxbuddy/kubuddy-service:v0.6.0
+  ghcr.io/tuxbuddy/ku-service:v0.6.1
 ```
 
 在另一个终端执行 `curl -fsS http://127.0.0.1:19095/readyz`。服务就绪后，打开 `http://127.0.0.1:9090/`，使用 `admin` 登录并修改初始密码。下次创建容器时可移除管理员初始化变量。
 
 ## 使用二进制
 
-从[服务端 v0.6.0](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.6.0)下载目标平台的程序、`kubuddy-checksums.txt` 和 `build-manifest.json`。从[控制台 v0.6.0](https://github.com/tuxbuddy/kubuddy-frontend/releases/tag/v0.6.0)下载 `kubuddy-frontend-v0.6.0.zip` 和同名的 `.sha256` 文件。使用新目录，在 Linux 上执行下列命令检查文件。
+从[服务端 v0.6.1](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.1)下载目标平台的程序、`ku-checksums.txt` 和 `build-manifest.json`。从[控制台 v0.6.1](https://github.com/tuxbuddy/ku-frontend/releases/tag/v0.6.1)下载 `ku-frontend-v0.6.1.zip` 和同名的 `.sha256` 文件。使用新目录，在 Linux 上执行下列命令检查文件。
 
 ```sh
-sha256sum --check --ignore-missing kubuddy-checksums.txt
-sha256sum --check kubuddy-frontend-v0.6.0.zip.sha256
-unzip kubuddy-frontend-v0.6.0.zip -d public
+sha256sum --check --ignore-missing ku-checksums.txt
+sha256sum --check ku-frontend-v0.6.1.zip.sha256
+unzip ku-frontend-v0.6.1.zip -d public
 ```
 
-按[部署指南](/kubuddy/guide/deploy.html)获取服务端配置文件，设置以上环境变量及 `STATIC_LOCATIONS`，启动对应二进制。
+按[部署指南](/ku/guide/deploy.html)获取服务端配置文件，设置以上环境变量及 `STATIC_LOCATIONS`，启动对应二进制。
 
 ## 从源码构建
 
 ```sh
-git clone --branch v0.6.0 https://github.com/tuxbuddy/kubuddy-service.git
-git clone --branch v0.6.0 https://github.com/tuxbuddy/kubuddy-frontend.git
-(cd kubuddy-service && make build)
-(cd kubuddy-frontend && pnpm install --frozen-lockfile && pnpm run build:ele)
+git clone --branch v0.6.1 https://github.com/tuxbuddy/ku-service.git
+git clone --branch v0.6.1 https://github.com/tuxbuddy/ku-frontend.git
+(cd ku-service && make build)
+(cd ku-frontend && pnpm install --frozen-lockfile && pnpm run build:ele)
 ```
 
 在服务端目录运行 `bin/kubuddy -config etc/config.yaml`，将 `STATIC_LOCATIONS` 指向控制台构建输出 `apps/web-ele/dist` 的绝对路径。Go、Node.js 和 pnpm 版本按各仓库的版本文件安装。

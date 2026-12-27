@@ -1,18 +1,18 @@
 {
   "releases": [
     {
-      "version": "v0.6.0",
+      "version": "v0.6.1",
       "date": "2026-12-27",
       "repos": {
-        "service": "v0.6.0",
-        "frontend": "v0.6.0",
-        "go": "go/v0.10.0",
-        "site": "v0.6.0"
+        "service": "v0.6.1",
+        "frontend": "v0.6.1",
+        "go": "go/v0.10.1",
+        "site": "v0.6.1"
       },
-      "summary": "KuBuddy 迁至 tuxbuddy。服务端镜像内置控制台，新实例使用独立空库。Go SDK 提供按 UID 校验的工作负载树和事件查询。",
+      "summary": "四个仓库使用 ku 短名。控制台随 ku-service 镜像分发，Go 客户端改用 github.com/tuxbuddy/ku-sdk/go。",
       "highlights": [
-        "服务端、控制台、文档和 Go SDK 统一从 github.com/tuxbuddy 分发。",
-        "登录、权限、OIDC、配置与资源 API 统一使用 *.kubuddy.cn。首次启动必须提供新数据库和管理员口令。",
+        "服务端、控制台、SDK 和官网分别迁至 tuxbuddy/ku-service、tuxbuddy/ku-frontend、tuxbuddy/ku-sdk 和 tuxbuddy/ku。",
+        "镜像使用 ghcr.io/tuxbuddy/ku-service:v0.6.1。登录、权限和资源 API 保持 *.kubuddy.cn，数据库结构版本不变。",
         "观察策略采用显式授权数组。Fuxi 等服务可以读取指定部署的资源树，展开详情时再请求事件。",
         "服务端在 MySQL 与 PostgreSQL 上通过同一套建库、审批与变更计划验证。"
       ]

@@ -151,7 +151,7 @@ POST /api/mcp.kubuddy.cn/v4/change-plans/{planId}/rollback
   `patch_k8s` 等 PATCH 内容类型、`delete_collection` 的传播策略、`evict_pod` / `drain_node`
   的 force/grace/dryRun 透传、`restart_workload` 的注解键），单测钉住请求形态并在 k3s43
   真实集群活体验证 8 项；修复明细见服务端仓
-  [docs/ISSUES.md](https://github.com/tuxbuddy/kubuddy-service/blob/main/docs/ISSUES.md)。
+  [docs/ISSUES.md](https://github.com/tuxbuddy/ku-service/blob/main/docs/ISSUES.md)。
 - **审批门禁不变**：写路径可用不等于可绕过审批 —— `requireApprovalForAgentWrites` 默认仍为
   `true`，开启时写工具对 Agent 不可见，所有变更仍须走「提议 → 审批 → 执行 → 审计 → 回滚」；
   只有显式关闭该开关，写工具才直接可见（仍受 RBAC 与审计约束）。

@@ -5,10 +5,10 @@ description: 复用 NNS 与 Kitex 查询集群、缓存和变更计划，为发�
 
 # Go SDK 服务接入
 
-Go 1.26 及以上版本可使用 [KuBuddy Go SDK go/v0.10.0](https://github.com/tuxbuddy/kubuddy-sdk/releases/tag/go/v0.10.0)。
+Go 1.26 及以上版本可使用 [KuBuddy Go SDK go/v0.10.1](https://github.com/tuxbuddy/ku-sdk/releases/tag/go/v0.10.1)。
 
 ```bash
-go get github.com/tuxbuddy/kubuddy-sdk/go@v0.10.0
+go get github.com/tuxbuddy/ku-sdk/go@v0.10.1
 ```
 
 按服务需要选择入口。
@@ -30,7 +30,7 @@ import (
     "context"
 
     nnsclient "github.com/oekit/nns/client"
-    "github.com/tuxbuddy/kubuddy-sdk/go/rpc"
+    "github.com/tuxbuddy/ku-sdk/go/rpc"
 )
 
 func NewReader(nns *nnsclient.ServiceClient, ak, sk string) (*rpc.Reader, error) {
@@ -65,7 +65,7 @@ package integration
 import (
     "context"
 
-    "github.com/tuxbuddy/kubuddy-sdk/go/rpc"
+    "github.com/tuxbuddy/ku-sdk/go/rpc"
 )
 
 func TargetImage(ctx context.Context, reader *rpc.Reader, uid, ns, name, container string) (string, error) {
@@ -81,7 +81,7 @@ func TargetImage(ctx context.Context, reader *rpc.Reader, uid, ns, name, contain
 
 ## 为发布中心签发观察凭据
 
-请在所有副本部署 KuBuddy 服务端 [v0.6.0](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.6.0)。每项授权只允许一个集群、一个命名空间及最多 32 个 Deployment。把实际集群信息写入 `scope.json`，其中 `targets` 的键是 Deployment 名，值是要核对的容器名。
+请在所有副本部署 KuBuddy 服务端 [v0.6.1](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.1)。每项授权只允许一个集群、一个命名空间及最多 32 个 Deployment。把实际集群信息写入 `scope.json`，其中 `targets` 的键是 Deployment 名，值是要核对的容器名。
 
 ```json
 {
@@ -97,7 +97,7 @@ func TargetImage(ctx context.Context, reader *rpc.Reader, uid, ns, name, contain
 签发时必须显式指定 `resources` 并包含 `deployments`。只做部署核对时仅保留这一项。服务端 `policy.json` 是授权数组，即使只有一项也使用数组。
 
 ```bash
-go install github.com/tuxbuddy/kubuddy-sdk/go/cmd/kubuddy-observer@v0.10.0
+go install github.com/tuxbuddy/ku-sdk/go/cmd/kubuddy-observer@v0.10.1
 
 # 仅适用于首次初始化。已有策略时按下文的追加方式操作。
 kubuddy-observer issue -init -scope scope.json -ttl 720h -out first
@@ -128,7 +128,7 @@ import (
     "context"
     "errors"
 
-    "github.com/tuxbuddy/kubuddy-sdk/go/rpc"
+    "github.com/tuxbuddy/ku-sdk/go/rpc"
 )
 
 func LoadEvents(ctx context.Context, observer *rpc.DeploymentObserver, name, uid string) (*rpc.WorkloadEvents, error) {
@@ -158,7 +158,7 @@ package integration
 
 import (
     nnsclient "github.com/oekit/nns/client"
-    "github.com/tuxbuddy/kubuddy-sdk/go/rpc"
+    "github.com/tuxbuddy/ku-sdk/go/rpc"
 )
 
 func NewObserver(nns *nnsclient.ServiceClient) (*rpc.DeploymentObserver, error) {
@@ -180,7 +180,7 @@ import (
     "context"
     "time"
 
-    "github.com/tuxbuddy/kubuddy-sdk/go/rpc"
+    "github.com/tuxbuddy/ku-sdk/go/rpc"
 )
 
 func CheckRelease(
@@ -237,7 +237,7 @@ kubuddy-observer verify -policy retired/policy.json -scope scope.json -client ne
 
 ## 参考
 
-- [可编译的 Go 适配示例](https://github.com/tuxbuddy/kubuddy-sdk/blob/go/v0.10.0/go/examples/integration/service.go)
-- [SDK 接入、错误处理与迁移](https://github.com/tuxbuddy/kubuddy-sdk/blob/go/v0.10.0/go/SERVICE_INTEGRATION.md)
-- [服务端策略、挂载和权限说明](https://github.com/tuxbuddy/kubuddy-service/blob/v0.6.0/docs/deployment-observer.md)
-- [版本与升级](/kubuddy/guide/versions.html)
+- [可编译的 Go 适配示例](https://github.com/tuxbuddy/ku-sdk/blob/go/v0.10.1/go/examples/integration/service.go)
+- [SDK 接入、错误处理与迁移](https://github.com/tuxbuddy/ku-sdk/blob/go/v0.10.1/go/SERVICE_INTEGRATION.md)
+- [服务端策略、挂载和权限说明](https://github.com/tuxbuddy/ku-service/blob/v0.6.1/docs/deployment-observer.md)
+- [版本与升级](/ku/guide/versions.html)

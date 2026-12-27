@@ -30,24 +30,24 @@ features:
 ---
 
 
-<div class="home-punch"><strong>KuBuddy v0.6.0</strong> 提供包含控制台的服务端镜像。首次使用请准备独立空库，按需授权 Fuxi 等服务读取工作负载。</div>
+<div class="home-punch"><strong>KuBuddy v0.6.1</strong> 提供包含控制台的服务端镜像。首次使用请准备独立空库，按需授权 Fuxi 等服务读取工作负载。</div>
 
 <div class="home-links">
-  <a class="chip" href="/kubuddy/guide/quickstart.html">快速开始</a>
-  <a class="chip" href="/kubuddy/guide/deploy.html">部署指南</a>
-  <a class="chip" href="/kubuddy/guide/sdk.html">Go SDK 接入</a>
-  <a class="chip" href="/kubuddy/guide/mcp.html">变更审批</a>
-  <a class="chip" href="/kubuddy/guide/versions.html">版本与安装</a>
+  <a class="chip" href="/ku/guide/quickstart.html">快速开始</a>
+  <a class="chip" href="/ku/guide/deploy.html">部署指南</a>
+  <a class="chip" href="/ku/guide/sdk.html">Go SDK 接入</a>
+  <a class="chip" href="/ku/guide/mcp.html">变更审批</a>
+  <a class="chip" href="/ku/guide/versions.html">版本与安装</a>
 </div>
 
 ## 从源码开始
 
 ```sh
-git clone --branch v0.6.0 https://github.com/tuxbuddy/kubuddy-service.git
-git clone --branch v0.6.0 https://github.com/tuxbuddy/kubuddy-frontend.git
+git clone --branch v0.6.1 https://github.com/tuxbuddy/ku-service.git
+git clone --branch v0.6.1 https://github.com/tuxbuddy/ku-frontend.git
 ```
 
-[服务端](https://github.com/tuxbuddy/kubuddy-service) · [控制台](https://github.com/tuxbuddy/kubuddy-frontend) · [Go SDK](https://github.com/tuxbuddy/kubuddy-sdk) · [文档](https://github.com/tuxbuddy/kubuddy)
+[服务端](https://github.com/tuxbuddy/ku-service) · [控制台](https://github.com/tuxbuddy/ku-frontend) · [Go SDK](https://github.com/tuxbuddy/ku-sdk) · [文档](https://github.com/tuxbuddy/ku)
 
 ## 按职责分配权限
 

@@ -18,4 +18,4 @@ OIDC 身份提供方的回调地址以部署的 HTTPS 源为前缀，加上 `/ap
 
 ## 接口清单
 
-[实际路由](https://github.com/tuxbuddy/kubuddy-service/blob/v0.6.0/router/routes.golden.txt)和[SDK 规范](https://github.com/tuxbuddy/kubuddy-sdk/tree/go/v0.10.0/spec)一起描述当前接口。部署与 SDK 的推荐组合见[版本与安装](/kubuddy/guide/versions.html)。
+[实际路由](https://github.com/tuxbuddy/ku-service/blob/v0.6.1/router/routes.golden.txt)和[SDK 规范](https://github.com/tuxbuddy/ku-sdk/tree/go/v0.10.1/spec)一起描述当前接口。部署与 SDK 的推荐组合见[版本与安装](/ku/guide/versions.html)。
