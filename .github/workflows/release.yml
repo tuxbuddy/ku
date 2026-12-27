@@ -84,7 +84,17 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
         run: node scripts/check-version-consistency.mjs --tag "$TAG"
 
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.26.x'
+          cache: false
+
       - run: npm ci
+
+      - name: Verify published components and compile SDK examples
+        run: npm run check:published
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build
         run: npm run build

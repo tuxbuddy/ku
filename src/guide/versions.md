@@ -4,6 +4,16 @@ title: 版本与升级
 
 # 版本与升级
 
+## 当前安装推荐
+
+| 组件 | 正式版本 | 适用范围 |
+| --- | --- | --- |
+| 服务端 | [v0.5.5](https://github.com/yi-nology/kubuddy-service/releases/tag/v0.5.5) | 集群查询、部署核对、单项资源读取 |
+| 控制台 | [v0.5.3](https://github.com/yi-nology/kubuddy-frontend/releases/tag/v0.5.3) | 可下载的控制台压缩包 |
+| Go SDK | [go/v0.9.0](https://github.com/yi-nology/kubuddy-sdk/releases/tag/go/v0.9.0) | 类型化读取与审批计划，扩展能力见[接入说明](/kubuddy/guide/sdk.html) |
+
+这些组件可单独发布。安装时按上表选择各组件，升级前确认已部署的服务端支持所需能力。聚合读取和部分数据库下的变更计划需要后续服务端修复。[历史发布记录](/kubuddy/changelog/)保留每次发布当时的版本组合。
+
 ## 升级到 v0.5.3
 
 服务端、控制台和官网使用 `v0.5.3`，Go SDK 使用 `go/v0.7.0`。本版升级 oekit 依赖并清理 kitexotel 弃用接口，观察凭据可选用 `resources` 放开目标 Deployment 名下的 ReplicaSet、Pod、Event，以及按 Pod 选择器归属的 Service。旧策略不写 `resources` 时保持原有的 Deployment 核对行为。详见 [Go SDK 服务接入](/kubuddy/guide/sdk.html)。
@@ -20,7 +30,7 @@ KuBuddy 有两个版本号，**语义不同、互不冒充**：
 
 | 名称 | 示例 | 含义 | 出现在哪 |
 | --- | --- | --- | --- |
-| **产品版本** | `vX.Y.Z`（当前号见[版本页](/kubuddy/changelog/)） | KuBuddy 自己的发布版本 | 服务端 `platform.version`、备份导出 `metadata.kubuddyVersion`、登录页右上角、「关于」页、镜像 tag、站点版本页 |
+| **产品版本** | `vX.Y.Z`（见本页安装推荐） | KuBuddy 自己的发布版本 | 服务端 `platform.version`、备份导出 `metadata.kubuddyVersion`、登录页右上角、「关于」页、镜像 tag、站点版本页 |
 | **上游基线** | `v4.3.3.0` | 本版对齐的 Kuboard v4 版本 | 版本页「上游基线」字段、版本清单 `data/releases.json` 的 `upstreamBaseline` |
 
 **为什么必须分开**：上游基线是**对打基线** —— 它回答「本版对齐原版的哪个发布」，
@@ -34,46 +44,13 @@ KuBuddy 有两个版本号，**语义不同、互不冒充**：
 分开之后，KuBuddy 发自己的新版本**不需要**同步发新版 Kuboard，
 也不会因为「版本号不一样」而让差分台误判。
 
-## 版本号唯一真相源：git tag
+## 按组件核对版本
 
-三个仓都是同一套规则：
+服务端、控制台与官网使用 `vX.Y.Z` 标签。Go SDK 位于模块子目录，仓库标签带 `go/` 前缀，安装命令只写 `@vX.Y.Z`。见[Go SDK 服务接入](/kubuddy/guide/sdk.html)。
 
-```bash
-# 1. 把所有 package.json（前端）/ 版本常量（服务端）改成同一个值
-# 2. 校验
-make version-check        # 服务端
-pnpm run check:version    # 前端
-# 3. 生成 CHANGELOG（从 tag + Conventional Commits 推导）
-make changelog            # 服务端
-pnpm run gen:changelog    # 前端
-# 4. 打 tag 触发发布
-git tag v0.2.0 && git push origin v0.2.0
-```
-
-### 门禁查什么
-
-`check-version-consistency` 校验三处对账：
-
-1. 工作区所有 `package.json` 的 `version` 与根 `package.json` 相同；
-2. 当前 HEAD 若落在某个 tag 上，该 tag 与版本号相同；
-3. 该版本号已有 tag 时，`CHANGELOG.md` 里有对应条目。
-
-第 3 条只在「已经有 tag」时才检查 —— 因为 CHANGELOG 是从 tag 推导出来的，
-没打 tag 时它当然还没有该版本的条目，那时检查会变成死循环。
-
-## 三仓版本怎么对齐
-
-服务端、控制台和官网的产品标签均为 `v0.5.3`。Go SDK 位于模块子目录，Git 标签为 `go/v0.7.0`，安装时使用 `go get github.com/yi-nology/kubuddy-sdk/go@v0.7.0`。
-
-一次发布 = 三个仓各打一个**同名**的 tag。站点的
-[版本页](/kubuddy/changelog/) 由 `data/releases.json` 生成，
-是**跨仓版本矩阵**的单一真相源。
-
-本页**不复制**那张矩阵 —— 手工维护的副本必然与清单漂移（这正是
-「版本页」要生成的原因）。要查某次发布的三仓版本号，直接看版本页。
-
-**部署时该用哪个 tag**：看版本页表格里的**服务端版本**那一列 ——
-镜像 tag 必须与它对齐。
+- **部署服务端**时，让镜像标签或二进制与选定的服务端版本一致。启动后用诊断页的 `platform.version` 核对运行版本。
+- **安装控制台**时，选用已发布的 ZIP，核验同版本的 SHA-256 文件。自行构建时选择对应的前端标签。
+- **维护文档**时，将推荐版本写入 `data/recommended.json`，同步更新安装命令。`npm run check:version` 检查站内引用，`npm run check:published` 检查 GitHub 正式发布、下载文件和 SDK 示例编译结果。
 
 ## 升级路径
 

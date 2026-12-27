@@ -28,6 +28,14 @@ npm run check:links       # 站点内部链接（正文链接自带 base / 路�
 npm run build             # 上面两项 + vuepress build
 ```
 
+## 维护安装推荐
+
+`data/recommended.json` 分别固定服务端、控制台与 Go SDK 的安装版本。组件单独发布时，更新对应字段和安装说明，保留 `data/releases.json` 中的历史记录。
+
+- `npm run check:version` 在本地核对安装命令、镜像标签和下载链接。
+- `npm run check:published` 需要网络和 Go 1.26 或以上版本。它检查跨仓正式发布及下载文件，提取 `src/guide/sdk.md` 的所有 Go 代码块，在临时模块中使用指定 SDK 编译。示例应各自包含包声明和导入，函数名互不冲突。检查不会运行示例或访问集群。
+- 构建、部署及发版工作流都会执行这两项检查。`npm run build` 保留离线的版本与站内链接校验。
+
 ## 版本页是生成物
 
 `data/releases.json` 是**跨仓版本矩阵**的单一真相源：

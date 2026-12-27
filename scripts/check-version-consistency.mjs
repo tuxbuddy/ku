@@ -12,7 +12,7 @@
  *   3. --tag <tag> 显式指定时，该 tag 与 version 相同；
  *   4. **跨仓对账**：data/releases.json 最新一条的 upstreamBaseline ==
  *      服务端 pkg/version/version.go 的 UpstreamVersion 常量。
- *   5. 首页、快速入门和 SDK 文档的安装命令使用版本清单中对应仓库的标签。
+ *   5. 安装命令和下载链接使用 data/recommended.json 中对应组件的正式标签。
  *
  * 第 4 条说明：上游基线是「本版对齐上游 Kuboard 的哪个发布」，
  * 真相源在服务端常量（pkg/version.UpstreamVersion），站点这一份是**展示用副本**。
@@ -26,6 +26,8 @@ import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { recommended } from './recommended.mjs';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -55,7 +57,10 @@ const releases = manifest.releases ?? [];
 // 只核对当前安装示例，保留迁移说明和最低兼容版本中的历史标签。
 function checkInstallVersions(repos) {
   const check = (path, pattern, expected) => {
-    const contents = readFileSync(join(SITE, path), 'utf8');
+    const source = readFileSync(join(SITE, path), 'utf8');
+    const contents = path === 'src/guide/versions.md'
+      ? source.split(/^## /m).find((section) => section.startsWith('当前安装推荐\n')) ?? ''
+      : source;
     const matches = [...contents.matchAll(pattern)];
     if (!expected || !matches.length) {
       fail(`${path} 缺少安装示例或对应的发布标签（${pattern.source}）`);
@@ -73,7 +78,18 @@ function checkInstallVersions(repos) {
       check(path, clone, repos[repo]);
     }
   }
+  const quickstart = 'src/guide/quickstart.md';
+  const deploy = 'src/guide/deploy.md';
+  const versions = 'src/guide/versions.md';
   const sdk = 'src/guide/sdk.md';
+  for (const path of [quickstart, deploy, versions]) {
+    check(path, /kubuddy-service\/(?:releases\/(?:tag|download)|blob)\/([^/)\s]+)/g, repos.service);
+    check(path, /kubuddy-frontend\/releases\/(?:tag|download)\/([^/)\s]+)/g, repos.frontend);
+  }
+  check(versions, /kubuddy-sdk\/releases\/tag\/(go\/[^/)\s]+)/g, repos.go);
+  check(quickstart, /kubuddy-frontend-(v[\d.]+)\.zip/g, repos.frontend);
+  check(deploy, /ghcr\.io\/yi-nology\/kubuddy-service:([^`\s]+)/g, repos.service);
+  check(sdk, /kubuddy-service\/(?:releases\/tag|blob)\/([^/)\s]+)/g, repos.service);
   const moduleVersion = repos.go?.replace(/^go\//, '');
   check(sdk, /go get github\.com\/yi-nology\/kubuddy-sdk\/go@(\S+)/g, moduleVersion);
   check(sdk, /go install github\.com\/yi-nology\/kubuddy-sdk\/go\/cmd\/kubuddy-observer@(\S+)/g, moduleVersion);
@@ -84,9 +100,8 @@ if (releases.length === 0) {
   fail('data/releases.json 里没有 releases');
 } else {
   const latest = releases[0];
-  // 产品补丁可单独发布。此时安装说明仍指向最近一次发布的 Go 模块。
-  const go = releases.find((release) => release.repos?.go)?.repos.go;
-  checkInstallVersions({ ...latest.repos, go });
+  // 当前安装推荐与历史发布记录互相独立。
+  checkInstallVersions(recommended);
   // package.json 用 npm 惯例（不带 v），版本清单用 tag 惯例（带 v）⇒ 比较前统一去前缀
   const siteVersion = String(latest.repos?.site ?? '').replace(/^v/, '');
   if (siteVersion !== version) {
