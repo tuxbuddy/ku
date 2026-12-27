@@ -4,10 +4,10 @@
  *
  * 为什么必须有这条门禁：本仓 deploy/k8s-home/ 是「部署清单/文档」的对外分发面，
  * 与服务端仓 kubuddy-service/deploy/k8s-home/ 的同名清单是同一套运维面。
- * 2026-12 的事故复盘（rpi5-022 失联、旧 PVC kuboard-app、无探针/无 RPC 端口）说明两仓
+ * 2026-12 的事故复盘（rpi5-022 失联、旧 PVC kubuddy-app、无探针/无 RPC 端口）说明两仓
  * 同名清单没有同步机制 ⇒ 官网发布的是不可用的部署样例。
  *
- * 判据：deploy/k8s-home/10-kuboard.yaml 与 05-seed.yaml 必须与服务端仓同名文件
+ * 判据：deploy/k8s-home/10-kubuddy.yaml 与 05-seed.yaml 必须与服务端仓同名文件
  *       逐字节一致（两仓现役清单同源，不做注释级豁免）。
  * 跨仓对账约定与 check-version-consistency.mjs 相同：找不到服务端仓时跳过并说明原因
  * （CI 只克隆本站仓 ⇒ 该门禁不参与单仓 CI 判定）。
@@ -17,8 +17,15 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const FILES = ['deploy/k8s-home/10-kuboard.yaml', 'deploy/k8s-home/05-seed.yaml'];
+const FILES = ['deploy/k8s-home/10-kubuddy-image.yaml.tmpl', 'deploy/k8s-home/README.md'];
 
+for (const file of FILES) {
+  if (!existsSync(join(SITE, file))) throw new Error(`Missing ${file}`);
+}
+const template = readFileSync(join(SITE, FILES[0]), 'utf8');
+for (const field of ['image: __KUBUDDY_IMAGE__', 'name: kubuddy-install', 'name: kubuddy-rpc', 'namespace: kubuddy', 'path: /readyz']) {
+  if (!template.includes(field)) throw new Error(`Missing deployment field ${field}`);
+}
 const serviceCandidates = [
   process.env.KUBUDDY_SERVICE_DIR,
   join(SITE, '..', 'kubuddy-service'),
@@ -26,7 +33,8 @@ const serviceCandidates = [
 
 const serviceDir = serviceCandidates.find((dir) => existsSync(join(dir, 'deploy', 'k8s-home')));
 if (!serviceDir) {
-  console.log('· 未找到服务端仓（kubuddy-service）⇒ 跳过 home-k8s 清单跨仓一致性对账');
+  if (process.env.KUBUDDY_SERVICE_DIR) throw new Error('Missing KUBUDDY_SERVICE_DIR');
+  console.log('本地部署清单检查通过。未检出服务端仓库。');
   process.exit(0);
 }
 

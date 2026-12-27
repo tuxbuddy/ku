@@ -12,14 +12,14 @@ import { recommended } from './recommended.mjs';
 const frontendZip = `kubuddy-frontend-${recommended.frontend}.zip`;
 const repositories = [
   ['kubuddy-service', recommended.service, [
-    'kubuddy-checksums.txt', 'kubuddy-linux-amd64', 'kubuddy-linux-arm64', 'kubuddy-darwin-arm64',
+    'build-manifest.json', 'kubuddy-checksums.txt', 'kubuddy-linux-amd64', 'kubuddy-linux-arm64', 'kubuddy-darwin-arm64',
   ]],
   ['kubuddy-frontend', recommended.frontend, [frontendZip, `${frontendZip}.sha256`]],
   ['kubuddy-sdk', recommended.go, []],
 ];
 
 async function checkRelease(repo, tag, assets) {
-  const url = `https://api.github.com/repos/yi-nology/${repo}/releases/tags/${encodeURIComponent(tag)}`;
+  const url = `https://api.github.com/repos/tuxbuddy/${repo}/releases/tags/${encodeURIComponent(tag)}`;
   const headers = { Accept: 'application/vnd.github+json' };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   for (let attempt = 1; attempt <= 3; attempt++) {
@@ -58,7 +58,7 @@ function compileGuide() {
     for (const [index, [, source]] of snippets.entries()) {
       writeFileSync(join(dir, `sample${index + 1}.go`), source);
     }
-    const sdk = 'github.com/yi-nology/kubuddy-sdk/go';
+    const sdk = 'github.com/tuxbuddy/kubuddy-sdk/go';
     const version = recommended.go.slice('go/'.length);
     go('mod', 'init', 'example.org/kubuddy-guide');
     go('mod', 'edit', `-require=${sdk}@${version}`);

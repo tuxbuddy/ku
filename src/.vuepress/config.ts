@@ -1,5 +1,5 @@
 import { viteBundler } from '@vuepress/bundler-vite'
-import { defaultTheme } from '@vuepress/theme-default'
+import { defaultTheme, getEditLinkPattern } from '@vuepress/theme-default'
 import { readFileSync } from 'node:fs'
 import { defineUserConfig } from 'vuepress'
 
@@ -15,7 +15,7 @@ try {
   )
 } catch (err) {
   console.error(
-    'config.ts: 读不到 changelog-manifest.json —— 先跑 npm run gen:changelog（npm run build 会自动先跑）',
+    'config.ts: 读不到 changelog-manifest.json —— 先跑 npm run gen:changelog（npm run build 会校验生成结果）',
   )
   throw err
 }
@@ -57,25 +57,28 @@ export default defineUserConfig({
       'meta',
       {
         property: 'og:description',
-        content: '集群、资源、权限、审计一处收敛：Go 服务端 + Vue 控制台，对打契约与 Kuboard v4 逐条对齐。',
+        content: '集群、资源、权限、审计一处收敛：Go 服务端 + Vue 控制台，提供受限的工作负载查询和变更审批。',
       },
     ],
-    ['meta', { property: 'og:url', content: 'https://yi-nology.github.io/kubuddy/' }],
-    ['meta', { property: 'og:image', content: 'https://yi-nology.github.io/kubuddy/icon-512.png' }],
+    ['meta', { property: 'og:url', content: 'https://tuxbuddy.github.io/kubuddy/' }],
+    ['meta', { property: 'og:image', content: 'https://tuxbuddy.github.io/kubuddy/icon-512.png' }],
     ['meta', { name: 'twitter:card', content: 'summary' }],
   ],
   theme: defaultTheme({
     logo: '/logo.svg',
-    repo: 'yi-nology/kubuddy',
-    docsDir: 'src',
-    editLinkText: '在 GitHub 上编辑此页',
-    lastUpdatedText: '最后更新',
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/tuxbuddy/kubuddy', ariaLabel: 'GitHub' },
+    ],
+    editLink: {
+      pattern: getEditLinkPattern({ repo: 'tuxbuddy/kubuddy', branch: 'main', dir: 'src' }),
+      text: '在 GitHub 上编辑此页',
+    },
+    lastUpdated: { text: '最后更新' },
     contributorsText: '贡献者',
     tip: '提示',
     warning: '注意',
     danger: '警告',
-    notFound: ['页面不存在'],
-    backToHome: '返回首页',
+    notFound: { title: '页面不存在', linkText: '返回首页' },
     navbar: [
       { text: '指南', link: '/guide/' },
       { text: '部署', link: '/guide/deploy.html' },
@@ -84,33 +87,33 @@ export default defineUserConfig({
       { text: '版本', link: '/changelog/' },
       {
         text: '仓库',
-        children: [
-          { text: '服务端', link: 'https://github.com/yi-nology/kubuddy-service' },
-          { text: 'SDK', link: 'https://github.com/yi-nology/kubuddy-sdk' },
-          { text: '前端', link: 'https://github.com/yi-nology/kubuddy-frontend' },
-          { text: '官网与文档（本仓）', link: 'https://github.com/yi-nology/kubuddy' },
+        items: [
+          { text: '服务端', link: 'https://github.com/tuxbuddy/kubuddy-service' },
+          { text: 'SDK', link: 'https://github.com/tuxbuddy/kubuddy-sdk' },
+          { text: '前端', link: 'https://github.com/tuxbuddy/kubuddy-frontend' },
+          { text: '官网与文档（本仓）', link: 'https://github.com/tuxbuddy/kubuddy' },
         ],
       },
     ],
     sidebar: {
       '/guide/': [
         {
-          title: '指南',
-          children: [
+          text: '指南',
+          items: [
             { text: '快速开始', link: '/guide/quickstart.html' },
             { text: '系统架构', link: '/guide/architecture.html' },
             { text: '部署指南', link: '/guide/deploy.html' },
             { text: 'Go SDK 服务接入', link: '/guide/sdk.html' },
             { text: 'MCP 与 Agent', link: '/guide/mcp.html' },
-            { text: '版本与升级', link: '/guide/versions.html' },
-            { text: '对打契约', link: '/guide/contract.html' },
+            { text: '版本与安装', link: '/guide/versions.html' },
+            { text: '接口约定', link: '/guide/contract.html' },
           ],
         },
       ],
       '/changelog/': [
         {
-          title: '版本发布记录',
-          children: changelogManifest,
+          text: '版本发布记录',
+          items: changelogManifest,
         },
       ],
     },

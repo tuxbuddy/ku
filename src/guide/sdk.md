@@ -5,10 +5,10 @@ description: 复用 NNS 与 Kitex 查询集群、缓存和变更计划，为发�
 
 # Go SDK 服务接入
 
-Go 1.26 及以上版本可使用 [KuBuddy Go SDK go/v0.9.0](https://github.com/yi-nology/kubuddy-sdk/releases/tag/go/v0.9.0)。
+Go 1.26 及以上版本可使用 [KuBuddy Go SDK go/v0.10.0](https://github.com/tuxbuddy/kubuddy-sdk/releases/tag/go/v0.10.0)。
 
 ```bash
-go get github.com/yi-nology/kubuddy-sdk/go@v0.9.0
+go get github.com/tuxbuddy/kubuddy-sdk/go@v0.10.0
 ```
 
 按服务需要选择入口。
@@ -30,7 +30,7 @@ import (
     "context"
 
     nnsclient "github.com/oekit/nns/client"
-    "github.com/yi-nology/kubuddy-sdk/go/rpc"
+    "github.com/tuxbuddy/kubuddy-sdk/go/rpc"
 )
 
 func NewReader(nns *nnsclient.ServiceClient, ak, sk string) (*rpc.Reader, error) {
@@ -65,7 +65,7 @@ package integration
 import (
     "context"
 
-    "github.com/yi-nology/kubuddy-sdk/go/rpc"
+    "github.com/tuxbuddy/kubuddy-sdk/go/rpc"
 )
 
 func TargetImage(ctx context.Context, reader *rpc.Reader, uid, ns, name, container string) (string, error) {
@@ -81,7 +81,7 @@ func TargetImage(ctx context.Context, reader *rpc.Reader, uid, ns, name, contain
 
 ## 为发布中心签发观察凭据
 
-建议将所有 KuBuddy 服务端副本升级至 [v0.5.5](https://github.com/yi-nology/kubuddy-service/releases/tag/v0.5.5)。每项授权只允许一个集群、一个命名空间及最多 32 个 Deployment。把实际集群信息写入 `scope.json`，其中 `targets` 的键是 Deployment 名，值是要核对的容器名。
+请在所有副本部署 KuBuddy 服务端 [v0.6.0](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.6.0)。每项授权只允许一个集群、一个命名空间及最多 32 个 Deployment。把实际集群信息写入 `scope.json`，其中 `targets` 的键是 Deployment 名，值是要核对的容器名。
 
 ```json
 {
@@ -89,14 +89,15 @@ func TargetImage(ctx context.Context, reader *rpc.Reader, uid, ns, name, contain
   "clusterName": "example",
   "apiServer": "https://cluster.example:6443",
   "namespace": "web",
-  "targets": {"api": "app", "gateway": "nginx"}
+  "targets": {"api": "app", "gateway": "nginx"},
+  "resources": ["deployments", "replicasets", "pods", "services", "events"]
 }
 ```
 
-服务端 v0.5.3 起，可在 `scope.json` 中增加 `resources` 按需放行资源树：`replicasets`、`pods`、`events` 与 `services`。ReplicaSet、Pod、Event 按 ownerReference / involvedObject 归属到目标 Deployment；Service 必须用非空选择器命中目标 Pod 且不命中同命名空间的非目标 Pod。省略该字段时仍只允许 Deployment 核对。
+签发时必须显式指定 `resources` 并包含 `deployments`。只做部署核对时仅保留这一项。服务端 `policy.json` 是授权数组，即使只有一项也使用数组。
 
 ```bash
-go install github.com/yi-nology/kubuddy-sdk/go/cmd/kubuddy-observer@v0.9.0
+go install github.com/tuxbuddy/kubuddy-sdk/go/cmd/kubuddy-observer@v0.10.0
 
 # 仅适用于首次初始化。已有策略时按下文的追加方式操作。
 kubuddy-observer issue -init -scope scope.json -ttl 720h -out first
@@ -107,7 +108,7 @@ kubuddy-observer verify -policy first/policy.json -scope scope.json -client firs
 
 ## 读取资源树与事件
 
-使用服务端 v0.5.5 时，观察凭据可以按授权分别调用以下方法。它们从 Go SDK v0.8.0 起提供。用 `rpc.ObserverResourceQuery` 指定目标并翻页，列表不完整时丢弃本轮结果。
+按观察授权调用以下方法。使用 `rpc.ObserverResourceQuery` 指定目标并翻页，列表不完整时丢弃本轮结果。
 
 | 方法 | `resources` 授权 | 返回内容 |
 | --- | --- | --- |
@@ -116,13 +117,9 @@ kubuddy-observer verify -policy first/policy.json -scope scope.json -client firs
 | `ListServices` | `services` | 只选中目标 Pod 的 Service |
 | `ListEvents` | `events` | 目标及下属资源的事件 |
 
-只读部署核对无须开通额外的资源权限。资源视图如需四项，可在签发前向 `scope.json` 加入 `"resources": ["replicasets", "pods", "services", "events"]`。业务界面按需展示原因、类型和时间，避免转发事件原文。
+### 工作负载树与事件
 
-### 聚合读取需要服务端扩展
-
-**服务端 v0.5.5 尚未提供聚合读取。** 所有副本都支持 `apps/workloadtrees` 后，同时授予前三项权限，才可使用 `GetWorkloadTree(ctx, name)` 或 `GetWorkloadHealth(ctx, name)`。保留的副本集可直接从 `tree.ReplicaSets` 读取，完整的发布记录仍由业务系统保存。展示 `tree.Health` 的状态和时间，采样过期或 UID 不一致时停止使用旧结果。
-
-事件在用户展开时再查。所有副本都支持 `apps/workloadevents` 且授予 `events` 后才能调用 `GetWorkloadEvents`。即使列表为空，也要比对本次记录的 Deployment UID。目标重建时重新加载资源树。遇到拒绝访问或协议错误时，保留错误状态，禁止切换到权限更大的机器账号重试。
+Fuxi 等调用方使用 `GetWorkloadTree(ctx, name)` 读取一次工作负载树，并据此构建资源视图和发布历史。树需要 `deployments`、`replicasets`、`pods` 和 `services` 授权。只需健康摘要时可使用 `GetWorkloadHealth`。事件按需调用 `GetWorkloadEvents`，需要 `events` 授权。请核对返回的 Deployment UID，即使事件为空也一样。若目标已重建，请重新加载工作负载树。授权不足时直接返回错误，禁止换用更宽泛的账号。
 
 ```go
 package integration
@@ -131,7 +128,7 @@ import (
     "context"
     "errors"
 
-    "github.com/yi-nology/kubuddy-sdk/go/rpc"
+    "github.com/tuxbuddy/kubuddy-sdk/go/rpc"
 )
 
 func LoadEvents(ctx context.Context, observer *rpc.DeploymentObserver, name, uid string) (*rpc.WorkloadEvents, error) {
@@ -150,7 +147,7 @@ func LoadEvents(ctx context.Context, observer *rpc.DeploymentObserver, name, uid
 
 在独立执行进程中使用 `mcp.Client.CreatePlan`，保存计划 ID，再依次 `AppendStep`、`Finalize`。先由独立审批人核准，执行进程用有限时长的上下文 `WaitForApproval`，重新校验目标和镜像后调用 `ApplyAfterApproval`。遇到 `mcp.ErrPlanUnconfirmed` 时按计划 ID 核实结果，避免自动重放。只读观察凭据不能提交变更。
 
-使用 v0.5.5 时，PostgreSQL 保存计划步骤和 MySQL 连续追加同风险步骤存在兼容问题。这两种场景请等[服务端修复](https://github.com/yi-nology/kubuddy-service/pull/144)部署完成后再启用。参见[审批执行示例](https://github.com/yi-nology/kubuddy-sdk/blob/go/v0.9.0/go/examples/integration/plan.go)。
+将提交材料、计划 ID 和最终审批结果关联到业务发布记录。MySQL 与 PostgreSQL 均需验证连续追加多步及拒绝审批的行为。
 
 ## 核对运行状态
 
@@ -161,7 +158,7 @@ package integration
 
 import (
     nnsclient "github.com/oekit/nns/client"
-    "github.com/yi-nology/kubuddy-sdk/go/rpc"
+    "github.com/tuxbuddy/kubuddy-sdk/go/rpc"
 )
 
 func NewObserver(nns *nnsclient.ServiceClient) (*rpc.DeploymentObserver, error) {
@@ -183,7 +180,7 @@ import (
     "context"
     "time"
 
-    "github.com/yi-nology/kubuddy-sdk/go/rpc"
+    "github.com/tuxbuddy/kubuddy-sdk/go/rpc"
 )
 
 func CheckRelease(
@@ -221,7 +218,7 @@ func CheckRelease(
 
 ## 新增服务与轮换
 
-由单一流程按最新版本串行更新策略，最多 32 条授权。轮换时预留一个空位。已有单项策略可直接用 `-policy` 追加。先迁移会覆盖整份策略的旧脚本。
+由单一流程按最新版本串行更新策略，最多 32 条授权。轮换时预留一个空位。使用 `-policy` 追加到现有授权数组，验证所有调用方的条目后再分发。
 
 ```bash
 # 给同一服务签发新凭据。新增服务则改用该服务的 scope 文件，保留旧授权。
@@ -240,7 +237,7 @@ kubuddy-observer verify -policy retired/policy.json -scope scope.json -client ne
 
 ## 参考
 
-- [可编译的 Go 适配示例](https://github.com/yi-nology/kubuddy-sdk/blob/go/v0.9.0/go/examples/integration/service.go)
-- [SDK 接入、错误处理与迁移](https://github.com/yi-nology/kubuddy-sdk/blob/go/v0.9.0/go/SERVICE_INTEGRATION.md)
-- [服务端策略、挂载和权限说明](https://github.com/yi-nology/kubuddy-service/blob/v0.5.5/docs/deployment-observer.md)
+- [可编译的 Go 适配示例](https://github.com/tuxbuddy/kubuddy-sdk/blob/go/v0.10.0/go/examples/integration/service.go)
+- [SDK 接入、错误处理与迁移](https://github.com/tuxbuddy/kubuddy-sdk/blob/go/v0.10.0/go/SERVICE_INTEGRATION.md)
+- [服务端策略、挂载和权限说明](https://github.com/tuxbuddy/kubuddy-service/blob/v0.6.0/docs/deployment-observer.md)
 - [版本与升级](/kubuddy/guide/versions.html)

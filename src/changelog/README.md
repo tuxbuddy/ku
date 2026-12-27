@@ -4,29 +4,10 @@ title: 版本发布记录
 
 # 版本发布记录
 
-新安装请先查看[当前推荐版本](/kubuddy/guide/versions.html)和[Go SDK 接入说明](/kubuddy/guide/sdk.html)。服务端、控制台和 SDK 可以单独发布。
+| 发布 | 日期 | 服务端与控制台 | Go SDK |
+| --- | --- | --- | --- |
+| [v0.6.0](/kubuddy/changelog/v0.6.0.html) | 2026-12-27 | v0.6.0 · v0.6.0 | go/v0.10.0 |
 
-下表保留每次官网发布时各组件的版本。详情页列出当时的 SDK 标签和各仓库变更记录，可用于维护旧部署。
+服务端诊断中的 `platform.version` 和快照中的 `metadata.kubuddyVersion` 标识实际服务版本。SDK 使用单独的 Go 模块标签。
 
-| 版本 | 日期 | 服务端 / 控制台 | 上游基线 | 说明 |
-| --- | --- | --- | --- | --- |
-| [v0.5.3](/kubuddy/changelog/v0.5.3.html) | 2026-12-25 | v0.5.3 · v0.5.3 | v4.3.3.0 | 依赖升级与观察凭据资源树版本：oekit 升至站点 latest 并清理 kitexotel 弃用接口，观察凭据新增 Deployment 归属的资源树查询，Go SDK 同步支持。 |
-| [v0.5.2](/kubuddy/changelog/v0.5.2.html) | 2026-12-25 | v0.5.2 · v0.5.2 | v4.3.3.0 | 审计 P2 批次修复版：服务端集中修复同步/DB/配置、备份、代理与流、Helm、部署与文档等 33 条 P2 缺陷；前端与官网同轨同步至 v0.5.2。 |
-| [v0.5.1](/kubuddy/changelog/v0.5.1.html) | 2026-12-25 | v0.5.1 · v0.5.1 | v4.3.3.0 | 审计修复版：集中修复服务端 13 条 P1、前端 39 条交互与契约缺陷、Go SDK 6 条客户端问题，以及官网部署脚本与文档的 5 条审计项。 |
-| [v0.5.0](/kubuddy/changelog/v0.5.0.html) | 2026-12-24 | v0.5.0 · v0.5.0 | v4.3.3.0 | 发布中心可以按服务独立核对 Deployment 与运行镜像。本版也更新了 OIDC 会话、配置加载和控制台健康诊断页。 |
-| [v0.1.2](/kubuddy/changelog/v0.1.2.html) | 2026-12-01 | v0.1.2 · v0.1.2 | v4.3.3.0 | 服务端 IDL 按域拆分：删 namespace go kubuddy.model，拆成 14 个域级 IDL。零行为变化 —— 对外路由面 168 条逐条不变。 |
-| [v0.1.1](/kubuddy/changelog/v0.1.1.html) | 2026-12-01 | v0.1.1 · v0.1.1 | v4.3.3.0 | 版本面归一：对外只报 KuBuddy 产品版本，备份导出的版本键改名 kubuddyVersion。 |
-| [v0.1.0](/kubuddy/changelog/v0.1.0.html) | 2026-12-01 | v0.1.0 · v0.1.0 | v4.3.3.0 | 首个发布版本：KuBuddy 三仓拆分完成，服务端 / 控制台 / 官网各自独立发版。 |
-
-## 版本号语义
-
-KuBuddy 有两个版本号，**语义不同、互不混淆**：
-
-| 名称 | 含义 | 出现在哪 |
-| --- | --- | --- |
-| **产品版本**（如 **v0.5.3**） | KuBuddy 自己的发布版本 | 服务端 `platform.version`、备份导出 `metadata.kubuddyVersion`、登录页、关于页、镜像 tag、本站版本页 |
-| **上游基线**（如 **v4.3.3.0**） | 本版对齐的 Kuboard v4 基线版本 | 版本页「上游基线」字段、版本清单 `data/releases.json` 的 `upstreamBaseline` |
-
-**上游基线**是对打基线：它决定本版对齐上游的哪个发布，属**发布元数据**。
-服务端对外**只报产品版本**（原版对应位置是上游基线 ⇒ 差分台按路径级 / 存在性豁免，
-不算差异）。产品版本只用于标识 KuBuddy 自身迭代。
+[部署指南](/kubuddy/guide/deploy.html) · [Go SDK 接入](/kubuddy/guide/sdk.html)

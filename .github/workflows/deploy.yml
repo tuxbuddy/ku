@@ -36,6 +36,19 @@ jobs:
           go-version: '1.26.x'
           cache: false
 
+      - name: Read the released server version and deployment template
+        uses: actions/checkout@v6
+        with:
+          repository: tuxbuddy/kubuddy-service
+          ref: v0.6.0
+          path: .published-service
+          persist-credentials: false
+          sparse-checkout: |
+            deploy/k8s-home
+            pkg/version
+      - name: Set service directory
+        run: echo "KUBUDDY_SERVICE_DIR=$GITHUB_WORKSPACE/.published-service" >> "$GITHUB_ENV"
+
       - run: npm ci
 
       - name: Verify published components and compile SDK examples

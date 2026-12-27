@@ -1,27 +1,4 @@
 #!/usr/bin/env node
-/**
- * 版本号一致性门禁（站点仓）。
- *
- * 站点是「跨仓版本矩阵」的**渲染方**，所以它的版本号必须与
- * data/releases.json 里最新一条的 repos.site 对齐 ——
- * 否则版本页会显示一个站点自己都不认的版本号。
- *
- * 校验五件事：
- *   1. package.json 的 version == data/releases.json 最新一条的 repos.site；
- *   2. 当前 HEAD 若落在某个 tag 上，该 tag 与 version 相同；
- *   3. --tag <tag> 显式指定时，该 tag 与 version 相同；
- *   4. **跨仓对账**：data/releases.json 最新一条的 upstreamBaseline ==
- *      服务端 pkg/version/version.go 的 UpstreamVersion 常量。
- *   5. 安装命令和下载链接使用 data/recommended.json 中对应组件的正式标签。
- *
- * 第 4 条说明：上游基线是「本版对齐上游 Kuboard 的哪个发布」，
- * 真相源在服务端常量（pkg/version.UpstreamVersion），站点这一份是**展示用副本**。
- * 两个仓都在本地时对账（改了一边忘了另一边 ⇒ 立刻红）；CI 单仓时跳过并说明原因。
- *
- * 用法：
- *   node scripts/check-version-consistency.mjs
- *   node scripts/check-version-consistency.mjs --tag v0.1.0
- */
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -54,7 +31,7 @@ const manifest = JSON.parse(
 );
 const releases = manifest.releases ?? [];
 
-// 只核对当前安装示例，保留迁移说明和最低兼容版本中的历史标签。
+// 核对安装命令、模块版本和发布链接。
 function checkInstallVersions(repos) {
   const check = (path, pattern, expected) => {
     const source = readFileSync(join(SITE, path), 'utf8');
@@ -74,7 +51,7 @@ function checkInstallVersions(repos) {
   };
   for (const path of ['src/README.md', 'src/guide/quickstart.md']) {
     for (const repo of ['service', 'frontend']) {
-      const clone = new RegExp(`git clone --branch (\\S+) https://github\\.com/yi-nology/kubuddy-${repo}\\.git`, 'g');
+      const clone = new RegExp(`git clone --branch (\\S+) https://github\\.com/tuxbuddy/kubuddy-${repo}\\.git`, 'g');
       check(path, clone, repos[repo]);
     }
   }
@@ -88,11 +65,11 @@ function checkInstallVersions(repos) {
   }
   check(versions, /kubuddy-sdk\/releases\/tag\/(go\/[^/)\s]+)/g, repos.go);
   check(quickstart, /kubuddy-frontend-(v[\d.]+)\.zip/g, repos.frontend);
-  check(deploy, /ghcr\.io\/yi-nology\/kubuddy-service:([^`\s]+)/g, repos.service);
+  check(deploy, /ghcr\.io\/tuxbuddy\/kubuddy-service:([^`\s]+)/g, repos.service);
   check(sdk, /kubuddy-service\/(?:releases\/tag|blob)\/([^/)\s]+)/g, repos.service);
   const moduleVersion = repos.go?.replace(/^go\//, '');
-  check(sdk, /go get github\.com\/yi-nology\/kubuddy-sdk\/go@(\S+)/g, moduleVersion);
-  check(sdk, /go install github\.com\/yi-nology\/kubuddy-sdk\/go\/cmd\/kubuddy-observer@(\S+)/g, moduleVersion);
+  check(sdk, /go get github\.com\/tuxbuddy\/kubuddy-sdk\/go@(\S+)/g, moduleVersion);
+  check(sdk, /go install github\.com\/tuxbuddy\/kubuddy-sdk\/go\/cmd\/kubuddy-observer@(\S+)/g, moduleVersion);
   check(sdk, /kubuddy-sdk\/(?:blob|releases\/tag)\/(go\/[^/)\s]+)/g, repos.go);
 }
 
@@ -112,36 +89,16 @@ if (releases.length === 0) {
     console.log(`✅ package.json version 与版本页一致（${version}）`);
   }
 
-  // --- 4. 跨仓对账：上游基线 vs 服务端常量 ---------------------------------
-  //
-  // 真相源是服务端 pkg/version/version.go 的 UpstreamVersion；站点这一份是副本。
-  // 找不到服务端仓时**跳过并说明**（CI 只克隆本站仓 ⇒ 这条不参与 CI 判定）。
-  const serviceCandidates = [
-    process.env.KUBUDDY_SERVICE_DIR,
-    join(SITE, '..', 'kubuddy-service'),
-  ].filter(Boolean);
-  const serviceVersionFile = serviceCandidates
-    .map((dir) => join(dir, 'pkg', 'version', 'version.go'))
-    .find((f) => existsSync(f));
-
-  if (!serviceVersionFile) {
-    console.log(
-      '· 未找到服务端仓（kubuddy-service）⇒ 跳过上游基线跨仓对账',
-    );
-  } else {
-    const txt = readFileSync(serviceVersionFile, 'utf8');
-    const m = txt.match(/UpstreamVersion\s*=\s*"([^"]+)"/);
-    if (!m) {
-      fail(
-        `服务端 ${serviceVersionFile} 里解析不到 UpstreamVersion 常量（上游基线对账判据跑不起来，按红处理）`,
-      );
-    } else if (m[1] !== latest.upstreamBaseline) {
-      fail(
-        `上游基线不一致：服务端 UpstreamVersion = ${m[1]}，版本清单 upstreamBaseline = ${latest.upstreamBaseline}`,
-      );
-    } else {
-      console.log(`✅ 上游基线与服务端常量一致（${m[1]}）`);
-    }
+  for (const [key, value] of Object.entries(recommended)) {
+    if (latest.repos?.[key] !== value) fail(`${key} 的发布版本和安装版本不一致`);
+  }
+  const service = process.env.KUBUDDY_SERVICE_DIR ?? join(SITE, '..', 'kubuddy-service');
+  const file = join(service, 'pkg', 'version', 'version.go');
+  if (existsSync(file)) {
+    const current = readFileSync(file, 'utf8').match(/DefaultVersion\s*=\s*"(v[\d.]+)"/)?.[1];
+    if (current !== recommended.service) fail(`服务端源码为 ${current}，预期 ${recommended.service}`);
+  } else if (process.env.KUBUDDY_SERVICE_DIR) {
+    fail('指定的服务端目录缺少版本文件');
   }
 }
 
