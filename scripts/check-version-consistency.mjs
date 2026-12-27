@@ -36,7 +36,7 @@ function checkInstallVersions(repos) {
   const check = (path, pattern, expected) => {
     const source = readFileSync(join(SITE, path), 'utf8');
     const contents = path === 'src/guide/versions.md'
-      ? source.split(/^## /m).find((section) => section.startsWith('当前安装推荐\n')) ?? ''
+      ? source.split(/^## /m).find((section) => section.startsWith('隔离环境的配对版本\n')) ?? ''
       : source;
     const matches = [...contents.matchAll(pattern)];
     if (!expected || !matches.length) {
