@@ -29,7 +29,17 @@ jobs:
           node-version: 22
           cache: npm
 
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.26.x'
+          cache: false
+
       - run: npm ci
+
+      - name: Verify published components and compile SDK examples
+        run: npm run check:published
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # build 脚本里已经串了 check:changelog 与 check:links
       - name: Build

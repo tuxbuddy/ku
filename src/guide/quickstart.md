@@ -10,7 +10,7 @@ title: 五分钟上手
 
 | 依赖 | 版本 | 说明 |
 | --- | --- | --- |
-| Go | 1.27.4 或更高版本 | v0.5.3 服务端构建，具体工具链见服务端 go.mod |
+| Go | 1.27.4 或更高版本 | v0.5.5 服务端构建，具体工具链见服务端 go.mod |
 | Node.js | 22.x（见前端仓 `.node-version`） | 前端构建 |
 | pnpm | 前端仓 `packageManager` 声明的版本 | 前端依赖管理 |
 | MySQL / PostgreSQL | 5.7+ / 13+ | 元数据存储 |
@@ -19,7 +19,7 @@ title: 五分钟上手
 ## 1. 拉起服务端
 
 ```bash
-git clone --branch v0.5.3 https://github.com/yi-nology/kubuddy-service.git
+git clone --branch v0.5.5 https://github.com/yi-nology/kubuddy-service.git
 cd kubuddy-service
 make build
 ```
@@ -35,7 +35,7 @@ LDFLAGS := -s -w -X github.com/yi-nology/kubuddy-service/pkg/version.version=$(V
 
 ### 配置
 
-以 [etc/config.yaml](https://github.com/yi-nology/kubuddy-service/blob/v0.5.3/etc/config.yaml) 为模板，在本机配置数据库连接。数据库需要提前创建，并授予应用用户建表和升级所需的权限。环境变量可覆盖文件中的值。数字和布尔值请使用原生 YAML 类型。
+以 [etc/config.yaml](https://github.com/yi-nology/kubuddy-service/blob/v0.5.5/etc/config.yaml) 为模板，在本机配置数据库连接。数据库需要提前创建，并授予应用用户建表和升级所需的权限。环境变量可覆盖文件中的值。数字和布尔值请使用原生 YAML 类型。
 
 ```yaml
 server:
@@ -68,7 +68,7 @@ shasum -a 256 -c kubuddy-frontend-v0.5.3.zip.sha256 &&
 
 ### 从源码构建
 
-也可以在工作区根目录重新构建同版本控制台。
+也可以在工作区根目录按控制台发布标签自行构建。
 
 ```bash
 git clone --branch v0.5.3 https://github.com/yi-nology/kubuddy-frontend.git
