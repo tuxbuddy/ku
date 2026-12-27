@@ -3,7 +3,7 @@
  * home-k8s 清单跨仓一致性门禁（站点仓 ↔ 服务端仓）。
  *
  * 为什么必须有这条门禁：本仓 deploy/k8s-home/ 是「部署清单/文档」的对外分发面，
- * 与服务端仓 kubuddy-service/deploy/k8s-home/ 的同名清单是同一套运维面。
+ * 与服务端仓 ku-service/deploy/k8s-home/ 的同名清单是同一套运维面。
  * 2026-12 的事故复盘（rpi5-022 失联、旧 PVC kubuddy-app、无探针/无 RPC 端口）说明两仓
  * 同名清单没有同步机制 ⇒ 官网发布的是不可用的部署样例。
  *
@@ -28,7 +28,7 @@ for (const field of ['image: __KUBUDDY_IMAGE__', 'name: kubuddy-install', 'name:
 }
 const serviceCandidates = [
   process.env.KUBUDDY_SERVICE_DIR,
-  join(SITE, '..', 'kubuddy-service'),
+  join(SITE, '..', 'ku-service'),
 ].filter(Boolean);
 
 const serviceDir = serviceCandidates.find((dir) => existsSync(join(dir, 'deploy', 'k8s-home')));

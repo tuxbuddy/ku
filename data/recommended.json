@@ -1,5 +1,5 @@
 {
-  "service": "v0.6.0",
-  "frontend": "v0.6.0",
-  "go": "go/v0.10.0"
+  "service": "v0.6.1",
+  "frontend": "v0.6.1",
+  "go": "go/v0.10.1"
 }

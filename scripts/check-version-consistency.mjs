@@ -51,7 +51,7 @@ function checkInstallVersions(repos) {
   };
   for (const path of ['src/README.md', 'src/guide/quickstart.md']) {
     for (const repo of ['service', 'frontend']) {
-      const clone = new RegExp(`git clone --branch (\\S+) https://github\\.com/tuxbuddy/kubuddy-${repo}\\.git`, 'g');
+      const clone = new RegExp(`git clone --branch (\\S+) https://github\\.com/tuxbuddy/ku-${repo}\\.git`, 'g');
       check(path, clone, repos[repo]);
     }
   }
@@ -60,17 +60,17 @@ function checkInstallVersions(repos) {
   const versions = 'src/guide/versions.md';
   const sdk = 'src/guide/sdk.md';
   for (const path of [quickstart, deploy, versions]) {
-    check(path, /kubuddy-service\/(?:releases\/(?:tag|download)|blob)\/([^/)\s]+)/g, repos.service);
-    check(path, /kubuddy-frontend\/releases\/(?:tag|download)\/([^/)\s]+)/g, repos.frontend);
+    check(path, /ku-service\/(?:releases\/(?:tag|download)|blob)\/([^/)\s]+)/g, repos.service);
+    check(path, /ku-frontend\/releases\/(?:tag|download)\/([^/)\s]+)/g, repos.frontend);
   }
-  check(versions, /kubuddy-sdk\/releases\/tag\/(go\/[^/)\s]+)/g, repos.go);
-  check(quickstart, /kubuddy-frontend-(v[\d.]+)\.zip/g, repos.frontend);
-  check(deploy, /ghcr\.io\/tuxbuddy\/kubuddy-service:([^`\s]+)/g, repos.service);
-  check(sdk, /kubuddy-service\/(?:releases\/tag|blob)\/([^/)\s]+)/g, repos.service);
+  check(versions, /ku-sdk\/releases\/tag\/(go\/[^/)\s]+)/g, repos.go);
+  check(quickstart, /ku-frontend-(v[\d.]+)\.zip/g, repos.frontend);
+  check(deploy, /ghcr\.io\/tuxbuddy\/ku-service:([^`\s]+)/g, repos.service);
+  check(sdk, /ku-service\/(?:releases\/tag|blob)\/([^/)\s]+)/g, repos.service);
   const moduleVersion = repos.go?.replace(/^go\//, '');
-  check(sdk, /go get github\.com\/tuxbuddy\/kubuddy-sdk\/go@(\S+)/g, moduleVersion);
-  check(sdk, /go install github\.com\/tuxbuddy\/kubuddy-sdk\/go\/cmd\/kubuddy-observer@(\S+)/g, moduleVersion);
-  check(sdk, /kubuddy-sdk\/(?:blob|releases\/tag)\/(go\/[^/)\s]+)/g, repos.go);
+  check(sdk, /go get github\.com\/tuxbuddy\/ku-sdk\/go@(\S+)/g, moduleVersion);
+  check(sdk, /go install github\.com\/tuxbuddy\/ku-sdk\/go\/cmd\/kubuddy-observer@(\S+)/g, moduleVersion);
+  check(sdk, /ku-sdk\/(?:blob|releases\/tag)\/(go\/[^/)\s]+)/g, repos.go);
 }
 
 if (releases.length === 0) {
@@ -92,7 +92,7 @@ if (releases.length === 0) {
   for (const [key, value] of Object.entries(recommended)) {
     if (latest.repos?.[key] !== value) fail(`${key} 的发布版本和安装版本不一致`);
   }
-  const service = process.env.KUBUDDY_SERVICE_DIR ?? join(SITE, '..', 'kubuddy-service');
+  const service = process.env.KUBUDDY_SERVICE_DIR ?? join(SITE, '..', 'ku-service');
   const file = join(service, 'pkg', 'version', 'version.go');
   if (existsSync(file)) {
     const current = readFileSync(file, 'utf8').match(/DefaultVersion\s*=\s*"(v[\d.]+)"/)?.[1];
