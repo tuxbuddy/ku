@@ -1,10 +1,10 @@
 # 部署指南
 
-> **安装范围**　以下步骤供独立的测试环境验证。共享控制台暂缓，部署前请核对[版本、授权限制与回切方法](/ku/guide/versions.html)。
+> **安装范围**　以下步骤供独立的测试环境验证。共享访问前请用不同权限的账号验收，核对[版本、授权限制与回切方法](/ku/guide/versions.html)。
 
 ## 选择部署方式
 
-发布镜像 `ghcr.io/tuxbuddy/ku-service:v0.6.1` 支持 Linux amd64 和 arm64，内含同版本控制台。请按镜像摘要固定部署。二进制部署请校验 [服务端 v0.6.1](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.1) 和 [控制台 v0.6.1](https://github.com/tuxbuddy/ku-frontend/releases/tag/v0.6.1) 的下载文件。
+发布镜像 `ghcr.io/tuxbuddy/ku-service:v0.6.2` 支持 Linux amd64 和 arm64，内含同版本控制台。请按镜像摘要固定部署。二进制部署请校验 [服务端 v0.6.2](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.2) 和 [控制台 v0.6.2](https://github.com/tuxbuddy/ku-frontend/releases/tag/v0.6.2) 的下载文件。
 
 ## 配置数据库
 
@@ -14,11 +14,11 @@
 
 ## Kubernetes
 
-1. 为当前环境选择正确的集群上下文，准备 `kubuddy` 命名空间。将环境变量文件作为 `kubuddy-install` Secret 注入。示例在[部署模板说明](https://github.com/tuxbuddy/ku-service/blob/v0.6.1/deploy/k8s-home/README.md)。
+1. 为当前环境选择正确的集群上下文，准备 `kubuddy` 命名空间。将环境变量文件作为 `kubuddy-install` Secret 注入。示例在[部署模板说明](https://github.com/tuxbuddy/ku-service/blob/v0.6.2/deploy/k8s-home/README.md)。
 2. 在已核验的服务端源代码目录中，设置 `DIGEST` 为镜像的多架构摘要，执行下列命令。
 
 ```sh
-./scripts/render-deploy-manifest.sh v0.6.1 "$DIGEST" kubuddy.yaml
+./scripts/render-deploy-manifest.sh v0.6.2 "$DIGEST" kubuddy.yaml
 kubectl apply -f kubuddy.yaml
 kubectl -n kubuddy rollout status deployment/ku-service
 kubectl -n kubuddy port-forward service/kubuddy 9090:80 19095:19095
@@ -29,7 +29,7 @@ kubectl -n kubuddy port-forward service/kubuddy 9090:80 19095:19095
 
 ## 二进制与反向代理
 
-使用[同版本配置](https://github.com/tuxbuddy/ku-service/blob/v0.6.1/etc/config.yaml)，把 `STATIC_LOCATIONS` 指向含 `index.html` 的目录。以非特权用户执行 `./ku-linux-amd64 -config ./etc/config.yaml`，按主机平台替换文件名。
+使用[同版本配置](https://github.com/tuxbuddy/ku-service/blob/v0.6.2/etc/config.yaml)，把 `STATIC_LOCATIONS` 指向含 `index.html` 的目录。以非特权用户执行 `./ku-linux-amd64 -config ./etc/config.yaml`，按主机平台替换文件名。
 
 | 端口 | 内容 | 建议 |
 | --- | --- | --- |

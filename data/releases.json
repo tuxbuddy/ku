@@ -1,20 +1,20 @@
 {
   "releases": [
     {
-      "version": "v0.6.1",
-      "date": "2026-12-27",
+      "version": "v0.6.2",
+      "date": "2026-12-28",
       "repos": {
-        "service": "v0.6.1",
-        "frontend": "v0.6.1",
+        "service": "v0.6.2",
+        "frontend": "v0.6.2",
         "go": "go/v0.10.1",
-        "site": "v0.6.1"
+        "site": "v0.6.2"
       },
-      "summary": "四个仓库使用 ku 短名。控制台随 ku-service 镜像分发，Go 客户端改用 github.com/tuxbuddy/ku-sdk/go。",
+      "summary": "服务端先按命名空间授权过滤资源，再统计和分页。控制台在会话失效或对象变化时清空旧详情。两端请一起更新，Go SDK 保持 v0.10.1。",
       "highlights": [
-        "服务端、控制台、SDK 和官网分别迁至 tuxbuddy/ku-service、tuxbuddy/ku-frontend、tuxbuddy/ku-sdk 和 tuxbuddy/ku。",
-        "镜像使用 ghcr.io/tuxbuddy/ku-service:v0.6.1。登录、权限和资源 API 保持 *.kubuddy.cn，数据库结构版本不变。",
-        "观察策略采用显式授权数组。Fuxi 等服务可以读取指定部署的资源树，展开详情时再请求事件。",
-        "服务端在 MySQL 与 PostgreSQL 上通过同一套建库、审批与变更计划验证。"
+        "列表、总数与分页使用相同的权限范围。检查授权时请覆盖首次查询、缓存命中与撤权后的查询。",
+        "会话失效或资源身份变化后，控制台清空详情并丢弃旧请求的迟到响应。",
+        "镜像 ghcr.io/tuxbuddy/ku-service:v0.6.2 内置同版控制台。独立部署时请同时校验二进制和控制台 ZIP。",
+        "Go 客户端继续使用 github.com/tuxbuddy/ku-sdk/go v0.10.1。数据库结构版本不变，新装仍需独立空库。"
       ]
     }
   ]
