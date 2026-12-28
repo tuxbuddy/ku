@@ -81,7 +81,7 @@ func TargetImage(ctx context.Context, reader *rpc.Reader, uid, ns, name, contain
 
 ## 为发布中心签发观察凭据
 
-请在所有副本部署 KuBuddy 服务端 [v0.6.1](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.1)。每项授权只允许一个集群、一个命名空间及最多 32 个 Deployment。把实际集群信息写入 `scope.json`，其中 `targets` 的键是 Deployment 名，值是要核对的容器名。
+请在所有副本部署 KuBuddy 服务端 [v0.6.2](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.2)。每项授权只允许一个集群、一个命名空间及最多 32 个 Deployment。把实际集群信息写入 `scope.json`，其中 `targets` 的键是 Deployment 名，值是要核对的容器名。
 
 ```json
 {
@@ -239,5 +239,5 @@ kubuddy-observer verify -policy retired/policy.json -scope scope.json -client ne
 
 - [可编译的 Go 适配示例](https://github.com/tuxbuddy/ku-sdk/blob/go/v0.10.1/go/examples/integration/service.go)
 - [SDK 接入、错误处理与迁移](https://github.com/tuxbuddy/ku-sdk/blob/go/v0.10.1/go/SERVICE_INTEGRATION.md)
-- [服务端策略、挂载和权限说明](https://github.com/tuxbuddy/ku-service/blob/v0.6.1/docs/deployment-observer.md)
+- [服务端策略、挂载和权限说明](https://github.com/tuxbuddy/ku-service/blob/v0.6.2/docs/deployment-observer.md)
 - [版本与升级](/ku/guide/versions.html)

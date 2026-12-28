@@ -3,7 +3,7 @@ type: home
 title: 首页
 heroText: KuBuddy
 heroImage: /logo.svg
-tagline: Kubernetes 多集群管控平台 · v0.6.1 仅限隔离试用，暂缓共享控制台
+tagline: Kubernetes 多集群管控平台 · v0.6.2 · 按授权查看集群资源
 actions:
   - text: 快速开始
     link: /guide/quickstart.html
@@ -30,7 +30,7 @@ features:
 ---
 
 
-<div class="home-punch"><strong>KuBuddy v0.6.1</strong> 镜像内置同版控制台。请用独立空库和测试集群，先阅读<a href="/ku/guide/versions.html">版本限制和回切说明</a>。</div>
+<div class="home-punch"><strong>KuBuddy v0.6.2</strong> 镜像内置同版控制台。先在独立空库和测试集群验证授权范围与会话切换，参阅<a href="/ku/guide/versions.html">版本限制和回切说明</a>。</div>
 
 <div class="home-links">
   <a class="chip" href="/ku/guide/quickstart.html">快速开始</a>
@@ -43,8 +43,8 @@ features:
 ## 从源码开始
 
 ```sh
-git clone --branch v0.6.1 https://github.com/tuxbuddy/ku-service.git
-git clone --branch v0.6.1 https://github.com/tuxbuddy/ku-frontend.git
+git clone --branch v0.6.2 https://github.com/tuxbuddy/ku-service.git
+git clone --branch v0.6.2 https://github.com/tuxbuddy/ku-frontend.git
 ```
 
 [服务端](https://github.com/tuxbuddy/ku-service) · [控制台](https://github.com/tuxbuddy/ku-frontend) · [Go SDK](https://github.com/tuxbuddy/ku-sdk) · [文档](https://github.com/tuxbuddy/ku)

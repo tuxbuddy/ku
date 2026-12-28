@@ -4,20 +4,24 @@
 
 | 组件 | 发布 | 用途 |
 | --- | --- | --- |
-| 服务端 | [v0.6.1](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.1) | 二进制、校验文件与构建清单 |
-| 控制台 | [v0.6.1](https://github.com/tuxbuddy/ku-frontend/releases/tag/v0.6.1) | 同版本控制台 ZIP，镜像用户已内置 |
+| 服务端 | [v0.6.2](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.2) | 二进制、校验文件与构建清单 |
+| 控制台 | [v0.6.2](https://github.com/tuxbuddy/ku-frontend/releases/tag/v0.6.2) | 同版本控制台 ZIP，镜像用户已内置 |
 | Go SDK | [go/v0.10.1](https://github.com/tuxbuddy/ku-sdk/releases/tag/go/v0.10.1) | Go 依赖使用 `v0.10.1` |
-| 官网 | [v0.6.1](https://github.com/tuxbuddy/ku/releases/tag/v0.6.1) | 文档和部署模板 |
+| 官网 | [v0.6.2](https://github.com/tuxbuddy/ku/releases/tag/v0.6.2) | 文档和部署模板 |
 
-## 已验证范围与限制
+## 同版验收与旧版限制
 
-2026-12-27 UTC 在 Linux arm64 上验证了 0.6.0 和 0.6.1 两套服务端与同版控制台。MySQL 8.0.46 和 PostgreSQL 16.16 均通过空库首登、改密和重启。两版的镜像静态文件分别与对应 ZIP 的 595 个文件一致。
+v0.6.2 包含[服务端的授权过滤修复](https://github.com/tuxbuddy/ku-service/pull/152)和[控制台的会话清理修复](https://github.com/tuxbuddy/ku-frontend/pull/122)。请一起更新，使用独立测试账号完成下列检查后再决定是否切换入口。
 
-**暂缓共享控制台。** 这两版发行包在隔离测试中出现过列表超出命名空间范围、会话失效后旧详情仍可见的问题。仅用可信的测试用户和独立测试集群，不接生产凭据。源码已修复，待新的同版服务端与控制台发布并复测后再评估。详见[安装与授权实测](https://github.com/tuxbuddy/ku-service/blob/e95af159c53da13f4f7066df4822ae694bc7160a/docs/installation-check.md)和[浏览器复核](https://github.com/tuxbuddy/ku-frontend/blob/a117ff8954f9320687cd4317501b6fe60e00cf6c/docs/browser-check.md)。
+1. 用有权访问两个命名空间的用户打开列表，再换成只能访问一个命名空间的用户。核对首屏、总数、后续各页与缓存命中结果。
+2. 撤销访问权限并重新请求，确认未授权的对象已从列表和详情中移除。会话失效后检查详情清空，迟到的旧响应不会重新填入页面。
+3. 重新创建同名资源并核对 UID。Go 客户端仍使用 `github.com/tuxbuddy/ku-sdk/go v0.10.1`，登记新的观察凭据后核对事件和授权范围。
+
+**旧版限制**　2026-12-27 UTC 测试的 0.6.0 和 0.6.1 均通过 MySQL 与 PostgreSQL 空库首登、改密和重启，但两版都出现过列表超出命名空间范围、会话失效后旧详情仍可见的问题。请勿用这两版提供共享访问。详见[安装与授权实测](https://github.com/tuxbuddy/ku-service/blob/e95af159c53da13f4f7066df4822ae694bc7160a/docs/installation-check.md)和[浏览器复核](https://github.com/tuxbuddy/ku-frontend/blob/a117ff8954f9320687cd4317501b6fe60e00cf6c/docs/browser-check.md)。
 
 ## 安装前检查
 
-本次更换仓库地址、镜像名和 Go 模块路径。KuBuddy 数据库结构版本未变。新实例必须使用单独的空库和新的观察凭据。请保留原实例和原库，验证新实例的身份提供方、集群连接、权限与审计后再切换流量。请勿把老库的表或会话复制到新库，也不要手工补写数据库版本标记。
+KuBuddy 数据库结构版本未变。新实例必须使用单独的空库和新的观察凭据。请保留原实例和原库，验证新实例的身份提供方、集群连接、权限与审计后再切换流量。请勿把老库的表或会话复制到新库，也不要手工补写数据库版本标记。
 
 首次创建管理员需要设置 `KUBUDDY_ADMIN_DEFAULT_PASSWORD`。重启只校验数据库标记与必需表，修改此变量不会重置管理员密码。`-skip-ddl` 同样会验证表结构。
 
