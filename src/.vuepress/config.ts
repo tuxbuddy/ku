@@ -66,8 +66,13 @@ export default defineUserConfig({
   ],
   theme: defaultTheme({
     logo: '/logo.svg',
+    themePlugins: { icon: false },
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/tuxbuddy/ku', ariaLabel: 'GitHub' },
+      {
+        icon: { svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" d="M7 6 1.5 12 7 18m10-12 5.5 6L17 18M14 3l-4 18"/></svg>' },
+        link: 'https://github.com/tuxbuddy/ku',
+        ariaLabel: 'GitHub',
+      },
     ],
     editLink: {
       pattern: getEditLinkPattern({ repo: 'tuxbuddy/ku', branch: 'main', dir: 'src' }),
