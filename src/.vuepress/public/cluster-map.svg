@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="592" height="364" viewBox="0 0 592 364" fill="none">
+  <defs>
+    <linearGradient id="ice" x2=".7" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#ddecff"/>
+    </linearGradient>
+    <linearGradient id="blue" x1=".1" y1=".12" x2=".8" y2=".93">
+      <stop stop-color="#538eff"/><stop offset=".62" stop-color="#2865ee"/><stop offset="1" stop-color="#1f52d1"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#2048be"/><stop offset=".48" stop-color="#4173ee"/>
+      <stop offset=".54" stop-color="#2156d2"/><stop offset="1" stop-color="#163797"/>
+    </linearGradient>
+    <linearGradient id="lip">
+      <stop stop-color="#9dbdf3"/><stop offset=".47" stop-color="#d8e8ff"/>
+      <stop offset=".54" stop-color="#b4cff9"/><stop offset="1" stop-color="#7fa8e9"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0 13 24 0 48 13 24 26Z" stroke="#6896e3" stroke-opacity=".31" stroke-width=".86"/>
+      <circle cx="24" r="1.8" fill="#82a8e9"/>
+    </pattern>
+    <radialGradient id="halo">
+      <stop stop-color="#fff"/><stop offset=".7" stop-color="#fff" stop-opacity=".76"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="fade"><ellipse cx="296" cy="182" rx="294" ry="180" fill="url(#halo)"/></mask>
+    <filter id="shadow" x="-40%" y="-60%" width="180%" height="250%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <path id="top" d="M-88 -7 -12 -48Q0 -54 12 -48L88 -7Q101 0 88 7L12 48Q0 54 -12 48L-88 7Q-101 0 -88 -7Z"/>
+    <path id="side" d="M-94.5 0Q-94 4 -88 7L-12 48Q0 54 12 48L88 7Q94 4 94.5 0V11Q94 15 88 18L12 59Q0 65 -12 59L-88 18Q-94 15 -94.5 11Z"/>
+    <g id="plate">
+      <use href="#side" fill="url(#lip)"/>
+      <use href="#top" fill="url(#ice)" stroke="#a8c9fb" stroke-width="1.4"/>
+    </g>
+    <g id="cube" stroke-linejoin="round">
+      <path d="M-16 -18 0 -9V9L-16 0Z" fill="#5388f8"/>
+      <path d="M16 -18 0 -9V9L16 0Z" fill="#1c50c6"/>
+      <path d="M-16 -18 0 -27 16 -18 0 -9Z" fill="#99c2ff" stroke="#dcecff" stroke-width=".8"/>
+    </g>
+    <g id="unit">
+      <use href="#top" fill="#235cb9" opacity=".28" filter="url(#shadow)" transform="translate(0 18) scale(.78)"/>
+      <use href="#plate" transform="scale(.76)"/>
+      <use href="#cube" x="-19" y="-8"/><use href="#cube" x="19" y="-8"/><use href="#cube" y="12"/>
+      <path d="m-48 20 18 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="0" cy="27" r="4.5" fill="#13c6a3" stroke="white" stroke-width="2"/>
+    </g>
+    <g id="route">
+      <path d="M-190 -103 190 103" stroke="#d6e6ff" stroke-width="9"/>
+      <path d="M-190 -103 190 103" stroke="#588af1" stroke-width="2.4" stroke-dasharray="7 5"/>
+      <g fill="#3876ed" stroke="#f0f6ff" stroke-width="3">
+        <circle cx="-93" cy="-50.4" r="5"/><circle cx="101" cy="54.8" r="5"/>
+      </g>
+    </g>
+  </defs>
+  <path d="M0 0h592v364H0Z" fill="url(#grid)" mask="url(#fade)"/>
+  <g transform="translate(296 187)">
+    <use href="#route"/><use href="#route" transform="scale(-1 1)"/>
+    <use href="#unit" x="-171" y="-93"/><use href="#unit" x="171" y="-93"/>
+    <use href="#unit" x="171" y="93"/><use href="#unit" x="-171" y="93"/>
+    <use href="#top" fill="#164eb9" opacity=".25" filter="url(#shadow)" transform="translate(0 28) scale(1.18)"/>
+    <use href="#plate" transform="translate(0 8) scale(1.05)"/>
+    <use href="#plate" transform="translate(0 -4) scale(1.05)"/>
+    <g transform="translate(0 -23) scale(1.05)">
+      <use href="#side" fill="url(#edge)"/>
+      <use href="#top" fill="url(#blue)" stroke="#78a8ff" stroke-width="1.4"/>
+      <path d="m-42 37 12 6.5m6 3.3 5 2.7" stroke="#70f3df" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-13 -20V20M16 -17 -5 0 16 17" stroke="#fff" stroke-width="8.7" stroke-linecap="round" stroke-linejoin="round" transform="matrix(1.34 .08 -.18 .98 -2 0)"/>
+    </g>
+  </g>
+</svg>

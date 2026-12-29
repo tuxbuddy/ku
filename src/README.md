@@ -1,46 +1,49 @@
 ---
 type: home
 title: 首页
-heroText: KuBuddy
-heroImage: /logo.svg
-tagline: Kubernetes 多集群管控平台 · v0.6.2 · 按授权查看集群资源
-actions:
-  - text: 快速开始
-    link: /guide/quickstart.html
-    type: primary
-  - text: 部署指南
-    link: /guide/deploy.html
-    type: secondary
-  - text: 版本发布记录
-    link: /changelog/
-    type: secondary
-features:
-  - title: 多集群统一视图
-    details: 集群列表、节点与 Pod 分布、工作负载与服务拓扑集中在一屏。集群接入后资源模型自动展开，含自定义资源（CRD）。
-  - title: 资源全生命周期
-    details: 工作负载、配置、存储、服务、CRD 的查看 / 编辑 / 创建 / 删除，以及跨集群的 YAML 导入导出。
-  - title: Helm 一体化
-    details: 仓库管理、Chart 市场、在线安装、Release 视图、回滚与升级，事件流与 Helm 原生事件对齐。
-  - title: 权限与审计
-    details: 用户、用户组、角色三级模型。集群与命名空间维度授权。MFA 自助绑定。操作审计按资源 / 集群 / 命名空间检索，容器日志流同样落审计。
-  - title: 运维健康度
-    details: 集群健康检查、系统配置、许可证、备份恢复与异常工作负载聚合，首页直接给出需要处理的事。
-  - title: Agent 可治理
-    details: 内置 MCP 服务端，41 个工具。写操作默认对 Agent 隐藏，只能走「提议 → 审批 → 执行 → 审计 → 回滚」。
+hero:
+  name: KuBuddy
+  text: Kubernetes 多集群管理
+  tagline: 跨集群查看工作负载、Pod 和事件。<br>按权限提交变更，回查审批和执行记录。
+  image:
+    src: /cluster-map.svg
+    alt: KuBuddy 连接多个独立集群
+  actions:
+    - text: 快速开始
+      link: /guide/quickstart.html
+    - text: 部署指南
+      link: /guide/deploy.html
+      theme: alt
 ---
 
-
-<div class="home-punch"><strong>KuBuddy v0.6.2</strong> 镜像内置同版控制台。先在独立空库和测试集群验证授权范围与会话切换，参阅<a href="/ku/guide/versions.html">版本限制和回切说明</a>。</div>
-
-<div class="home-links">
-  <a class="chip" href="/ku/guide/quickstart.html">快速开始</a>
-  <a class="chip" href="/ku/guide/deploy.html">部署指南</a>
-  <a class="chip" href="/ku/guide/sdk.html">Go SDK 接入</a>
-  <a class="chip" href="/ku/guide/mcp.html">变更审批</a>
-  <a class="chip" href="/ku/guide/versions.html">版本与安装</a>
+<div class="ku-intro">
+  <div class="ku-release">
+    <a href="/ku/guide/versions.html">v0.6.2</a>
+    <p>镜像含同版控制台。试用需独立空库和测试集群。</p>
+    <a href="/ku/changelog/">版本记录 <span aria-hidden="true">→</span></a>
+  </div>
+  <nav class="ku-start" aria-label="按任务选文档">
+    <a href="/ku/guide/architecture.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="6" rx="1.5"/><rect x="2" y="15" width="8" height="6" rx="1.5"/><rect x="14" y="15" width="8" height="6" rx="1.5"/><path d="M12 9v3H6v3m6-3h6v3"/></svg>
+      <strong>了解系统架构</strong>
+      <span>查看控制台、服务端和集群如何通信，确认每一端的权限范围。</span>
+    </a>
+    <a href="/ku/guide/sdk.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>
+      <strong>接入 Go SDK</strong>
+      <span>为发布系统签发只读凭据，按 UID 核对部署、镜像和资源状态。</span>
+    </a>
+    <a href="/ku/guide/mcp.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5Z"/><path d="m8.5 11.5 2.5 2.6 4.8-5"/></svg>
+      <strong>审批 Agent 变更</strong>
+      <span>检查 MCP 提议的目标和差异，审批后跟踪执行结果与回滚记录。</span>
+    </a>
+  </nav>
 </div>
 
 ## 从源码开始
+
+使用同一版本的服务端与控制台。通过镜像安装时无需单独构建前端。
 
 ```sh
 git clone --branch v0.6.2 https://github.com/tuxbuddy/ku-service.git
@@ -49,6 +52,8 @@ git clone --branch v0.6.2 https://github.com/tuxbuddy/ku-frontend.git
 
 [服务端](https://github.com/tuxbuddy/ku-service) · [控制台](https://github.com/tuxbuddy/ku-frontend) · [Go SDK](https://github.com/tuxbuddy/ku-sdk) · [文档](https://github.com/tuxbuddy/ku)
 
-## 按职责分配权限
+## 控制台能做什么
 
-值班人员可在一个控制台查看多集群资源和事件。发布系统通过独立凭据核对指定 Deployment 的镜像与健康状态。需要执行写操作时，由单独的账号创建变更计划，经审批后执行，再从审计记录追溯结果。
+- **资源管理**　按集群查看节点、工作负载、服务拓扑与自定义资源。维护配置、存储和 Helm 发布，核对升级与回滚事件。
+- **权限与审计**　按用户组、角色、集群和命名空间分配权限。查看操作审计和容器日志访问记录。
+- **日常值班**　检查集群健康、异常工作负载与备份情况。为自动化工具单独设置访问范围，写操作走变更审批。
