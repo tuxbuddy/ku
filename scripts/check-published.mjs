@@ -9,13 +9,15 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 import { recommended } from './recommended.mjs';
 
-const frontendZip = `ku-frontend-${recommended.frontend}.zip`;
+const frontendZip = `kubuddy-frontend-${recommended.frontend}.zip`;
+const previousZip = `ku-frontend-${recommended.frontend}.zip`;
 const repositories = [
-  ['ku-service', recommended.service, [
-    'build-manifest.json', 'ku-checksums.txt', 'ku-linux-amd64', 'ku-linux-arm64', 'ku-darwin-arm64',
+  ['kubuddy-service', recommended.service, [
+    'ku-checksums.txt', 'ku-linux-amd64', 'ku-linux-arm64', 'ku-darwin-arm64',
+    'build-manifest.json', 'kubuddy-checksums.txt', 'kubuddy-linux-amd64', 'kubuddy-linux-arm64', 'kubuddy-darwin-arm64',
   ]],
-  ['ku-frontend', recommended.frontend, [frontendZip, `${frontendZip}.sha256`]],
-  ['ku-sdk', recommended.go, []],
+  ['kubuddy-frontend', recommended.frontend, [frontendZip, `${frontendZip}.sha256`, previousZip, `${previousZip}.sha256`]],
+  ['kubuddy-sdk', recommended.go, []],
 ];
 
 async function checkRelease(repo, tag, assets) {
@@ -58,7 +60,7 @@ function compileGuide() {
     for (const [index, [, source]] of snippets.entries()) {
       writeFileSync(join(dir, `sample${index + 1}.go`), source);
     }
-    const sdk = 'github.com/tuxbuddy/ku-sdk/go';
+    const sdk = 'github.com/tuxbuddy/kubuddy-sdk/go';
     const version = recommended.go.slice('go/'.length);
     go('mod', 'init', 'example.org/kubuddy-guide');
     go('mod', 'edit', `-require=${sdk}@${version}`);

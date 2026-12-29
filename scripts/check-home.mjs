@@ -13,14 +13,14 @@ assert.equal(headings.length, 1, '首页应有一个主标题');
 const heading = headings[0][1].replace(/<[^>]+>/g, '');
 assert.match(heading, /KuBuddy/);
 assert.doesNotMatch(heading, /v\d+\.\d+\.\d+/, '安装版本不应进入主标题');
-const version = html.match(/href="\/ku\/guide\/versions\.html">([^<]+)<\/a>/);
+const version = html.match(/href="\/kubuddy\/guide\/versions\.html">([^<]+)<\/a>/);
 assert.equal(version?.[1], recommended.service, '首页版本与推荐组合不一致');
 
 const sheets = [...html.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)]
-  .map(([link]) => link.match(/\bhref="\/ku\/(assets\/[^"]+\.css)"/)?.[1])
+  .map(([link]) => link.match(/\bhref="\/kubuddy\/(assets\/[^"]+\.css)"/)?.[1])
   .filter(Boolean);
 const css = sheets.map(read).join('\n');
-assert.ok(css.includes('.ku-start') && css.includes('.ku-release'),
+assert.ok(css.includes('.kubuddy-start') && css.includes('.kubuddy-release'),
   '首页样式缺失，请核对 VuePress 主题的样式入口');
 for (const file of ['logo.svg', 'favicon.svg']) {
   const strokes = read(file).match(/<path\b[^>]*\bstroke="[^"]+"[^>]*>/g) || [];

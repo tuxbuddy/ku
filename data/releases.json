@@ -1,6 +1,23 @@
 {
   "releases": [
     {
+      "version": "v0.6.6",
+      "date": "2026-12-29",
+      "repos": {
+        "service": "v0.6.6",
+        "frontend": "v0.6.6",
+        "go": "go/v0.10.2",
+        "site": "v0.6.6"
+      },
+      "summary": "仓库、镜像和下载文件恢复 kubuddy 名称。保留旧地址和已发布版本，已有部署可保留选择器和服务发现名。",
+      "highlights": [
+        "镜像 ghcr.io/tuxbuddy/kubuddy-service:v0.6.6 内置同版控制台。两个架构共用一个索引。v0.6.2、v0.6.3、v0.6.5 和 v0.6.6 均使用新镜像路径，保留原有标签和摘要。",
+        "独立部署可按 kubuddy- 或 ku- 前缀下载二进制和控制台。使用各自的校验文件。已有部署升级前请核对工作负载标签和 Nacos HTTP 注册名。",
+        "新模块为 github.com/tuxbuddy/kubuddy-sdk/go v0.10.2。旧模块 github.com/tuxbuddy/ku-sdk/go 可固定 v0.10.1。RPC 服务名、API 组及凭据格式不变。",
+        "包含 v0.6.5 的按连接设置缓存范围与仅实时访问模式。保持服务端与控制台同版。"
+      ]
+    },
+    {
       "version": "v0.6.2",
       "date": "2026-12-28",
       "repos": {
@@ -13,7 +30,7 @@
       "highlights": [
         "列表、总数与分页使用相同的权限范围。检查授权时请覆盖首次查询、缓存命中与撤权后的查询。",
         "会话失效或资源身份变化后，控制台清空详情并丢弃旧请求的迟到响应。",
-        "镜像 ghcr.io/tuxbuddy/ku-service:v0.6.2 内置同版控制台。独立部署时请同时校验二进制和控制台 ZIP。",
+        "镜像 ghcr.io/tuxbuddy/kubuddy-service:v0.6.2 内置同版控制台。独立部署时请同时校验二进制和控制台 ZIP。",
         "Go 客户端继续使用 github.com/tuxbuddy/ku-sdk/go v0.10.1。数据库结构版本不变，新装仍需独立空库。"
       ]
     }

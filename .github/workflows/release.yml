@@ -92,8 +92,8 @@ jobs:
       - name: Read the released server version and deployment template
         uses: actions/checkout@v6
         with:
-          repository: tuxbuddy/ku-service
-          ref: v0.6.2
+          repository: tuxbuddy/kubuddy-service
+          ref: v0.6.6
           path: .published-service
           persist-credentials: false
           sparse-checkout: |
@@ -122,7 +122,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # 交付验收（fail-closed）：「创建 Release 动作成功」≠「Release 真的发布出来」。
-      # 与 ku-service / ku-frontend 的发布链路对齐：发布后回读一次，
+      # 与 kubuddy-service / kubuddy-frontend 的发布链路对齐：发布后回读一次，
       # tag 对不上或仍是 draft 判红（官网 Release 是对外分发入口，不能静默失败）。
       - name: Verify release published
         env:

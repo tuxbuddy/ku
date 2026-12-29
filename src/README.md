@@ -16,24 +16,24 @@ hero:
       theme: alt
 ---
 
-<div class="ku-intro">
-  <div class="ku-release">
-    <a href="/ku/guide/versions.html">v0.6.2</a>
+<div class="kubuddy-intro">
+  <div class="kubuddy-release">
+    <a href="/kubuddy/guide/versions.html">v0.6.6</a>
     <p>镜像含同版控制台。试用需独立空库和测试集群。</p>
-    <a href="/ku/changelog/">版本记录 <span aria-hidden="true">→</span></a>
+    <a href="/kubuddy/changelog/">版本记录 <span aria-hidden="true">→</span></a>
   </div>
-  <nav class="ku-start" aria-label="按任务选文档">
-    <a href="/ku/guide/architecture.html">
+  <nav class="kubuddy-start" aria-label="按任务选文档">
+    <a href="/kubuddy/guide/architecture.html">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="6" rx="1.5"/><rect x="2" y="15" width="8" height="6" rx="1.5"/><rect x="14" y="15" width="8" height="6" rx="1.5"/><path d="M12 9v3H6v3m6-3h6v3"/></svg>
       <strong>了解系统架构</strong>
       <span>查看控制台、服务端和集群如何通信，确认每一端的权限范围。</span>
     </a>
-    <a href="/ku/guide/sdk.html">
+    <a href="/kubuddy/guide/sdk.html">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>
       <strong>接入 Go SDK</strong>
       <span>为发布系统签发只读凭据，按 UID 核对部署、镜像和资源状态。</span>
     </a>
-    <a href="/ku/guide/mcp.html">
+    <a href="/kubuddy/guide/mcp.html">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5Z"/><path d="m8.5 11.5 2.5 2.6 4.8-5"/></svg>
       <strong>审批 Agent 变更</strong>
       <span>检查 MCP 提议的目标和差异，审批后跟踪执行结果与回滚记录。</span>
@@ -46,11 +46,11 @@ hero:
 使用同一版本的服务端与控制台。通过镜像安装时无需单独构建前端。
 
 ```sh
-git clone --branch v0.6.2 https://github.com/tuxbuddy/ku-service.git
-git clone --branch v0.6.2 https://github.com/tuxbuddy/ku-frontend.git
+git clone --branch v0.6.6 https://github.com/tuxbuddy/kubuddy-service.git
+git clone --branch v0.6.6 https://github.com/tuxbuddy/kubuddy-frontend.git
 ```
 
-[服务端](https://github.com/tuxbuddy/ku-service) · [控制台](https://github.com/tuxbuddy/ku-frontend) · [Go SDK](https://github.com/tuxbuddy/ku-sdk) · [文档](https://github.com/tuxbuddy/ku)
+[服务端](https://github.com/tuxbuddy/kubuddy-service) · [控制台](https://github.com/tuxbuddy/kubuddy-frontend) · [Go SDK](https://github.com/tuxbuddy/kubuddy-sdk) · [文档](https://github.com/tuxbuddy/kubuddy)
 
 ## 控制台能做什么
 

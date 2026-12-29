@@ -37,8 +37,8 @@ jobs:
       - name: Read the released server version and deployment template
         uses: actions/checkout@v6
         with:
-          repository: tuxbuddy/ku-service
-          ref: v0.6.2
+          repository: tuxbuddy/kubuddy-service
+          ref: v0.6.6
           path: .published-service
           persist-credentials: false
           sparse-checkout: |
