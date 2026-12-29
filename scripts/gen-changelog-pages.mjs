@@ -57,10 +57,10 @@ if (problems.length > 0) {
 // --- 渲染 -----------------------------------------------------------------
 function detailPage(rel) {
   const links = [
-    ['服务端', 'ku-service', rel.repos.service],
-    ['控制台', 'ku-frontend', rel.repos.frontend],
-    ['Go SDK', 'ku-sdk', rel.repos.go],
-    ['文档与部署清单', 'ku', rel.repos.site],
+    ['服务端', 'kubuddy-service', rel.repos.service],
+    ['控制台', 'kubuddy-frontend', rel.repos.frontend],
+    ['Go SDK', 'kubuddy-sdk', rel.repos.go],
+    ['文档与部署清单', 'kubuddy', rel.repos.site],
   ].map(([label, repo, tag]) => `- [${label} ${tag}](https://github.com/tuxbuddy/${repo}/releases/tag/${tag})`)
   return `---
 title: KuBuddy ${rel.version}
@@ -78,7 +78,7 @@ ${rel.highlights.map(item => `- ${item}`).join('\n')}
 
 ${links.join('\n')}
 
-[安装前检查](/ku/guide/versions.html) · [服务接入](/ku/guide/sdk.html)
+[安装前检查](/kubuddy/guide/versions.html) · [服务接入](/kubuddy/guide/sdk.html)
 `
 }
 
@@ -91,11 +91,11 @@ title: 版本发布记录
 
 | 发布 | 日期 | 服务端与控制台 | Go SDK |
 | --- | --- | --- | --- |
-${releases.map(rel => `| [${rel.version}](/ku/changelog/${rel.version}.html) | ${rel.date} | ${rel.repos.service} · ${rel.repos.frontend} | ${rel.repos.go} |`).join('\n')}
+${releases.map(rel => `| [${rel.version}](/kubuddy/changelog/${rel.version}.html) | ${rel.date} | ${rel.repos.service} · ${rel.repos.frontend} | ${rel.repos.go} |`).join('\n')}
 
 服务端诊断中的 \`platform.version\` 和快照中的 \`metadata.kubuddyVersion\` 标识实际服务版本。SDK 使用单独的 Go 模块标签。
 
-[部署指南](/ku/guide/deploy.html) · [Go SDK 接入](/ku/guide/sdk.html)
+[部署指南](/kubuddy/guide/deploy.html) · [Go SDK 接入](/kubuddy/guide/sdk.html)
 `
 }
 

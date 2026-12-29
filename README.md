@@ -1,6 +1,6 @@
 # KuBuddy 文档与部署清单
 
-[在线文档](https://tuxbuddy.github.io/ku/) · [服务端](https://github.com/tuxbuddy/ku-service) · [控制台](https://github.com/tuxbuddy/ku-frontend) · [SDK](https://github.com/tuxbuddy/ku-sdk)
+[在线文档](https://tuxbuddy.github.io/kubuddy/) · [服务端](https://github.com/tuxbuddy/kubuddy-service) · [控制台](https://github.com/tuxbuddy/kubuddy-frontend) · [SDK](https://github.com/tuxbuddy/kubuddy-sdk)
 
 使用 Node.js 22 和 Go。`data/releases.json` 维护公开发布记录，`data/recommended.json` 指定推荐组合。
 

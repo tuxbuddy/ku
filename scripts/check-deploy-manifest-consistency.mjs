@@ -1,16 +1,8 @@
 #!/usr/bin/env node
 /**
- * home-k8s 清单跨仓一致性门禁（站点仓 ↔ 服务端仓）。
- *
- * 为什么必须有这条门禁：本仓 deploy/k8s-home/ 是「部署清单/文档」的对外分发面，
- * 与服务端仓 ku-service/deploy/k8s-home/ 的同名清单是同一套运维面。
- * 2026-12 的事故复盘（rpi5-022 失联、旧 PVC kubuddy-app、无探针/无 RPC 端口）说明两仓
- * 同名清单没有同步机制 ⇒ 官网发布的是不可用的部署样例。
- *
- * 判据：deploy/k8s-home/10-kubuddy.yaml 与 05-seed.yaml 必须与服务端仓同名文件
- *       逐字节一致（两仓现役清单同源，不做注释级豁免）。
- * 跨仓对账约定与 check-version-consistency.mjs 相同：找不到服务端仓时跳过并说明原因
- * （CI 只克隆本站仓 ⇒ 该门禁不参与单仓 CI 判定）。
+ * 官网和服务端发放相同的部署模板与说明。发布工作流检出推荐版本，
+ * 通过 KUBUDDY_SERVICE_DIR 指定对照目录，逐字节比对两个文件。
+ * 本地单仓构建仍检查模板关键字段，并报告是否进行了跨仓比对。
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -28,7 +20,7 @@ for (const field of ['image: __KUBUDDY_IMAGE__', 'name: kubuddy-install', 'name:
 }
 const serviceCandidates = [
   process.env.KUBUDDY_SERVICE_DIR,
-  join(SITE, '..', 'ku-service'),
+  join(SITE, '..', 'kubuddy-service'),
 ].filter(Boolean);
 
 const serviceDir = serviceCandidates.find((dir) => existsSync(join(dir, 'deploy', 'k8s-home')));

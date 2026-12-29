@@ -6,10 +6,10 @@
 
 | 组件 | 主要职责 |
 | --- | --- |
-| [服务端](https://github.com/tuxbuddy/ku-service) | Hertz 路由、集群接入、权限、数据库、Kitex RPC 与 MCP |
-| [控制台](https://github.com/tuxbuddy/ku-frontend) | Vue 资源管理、审计、告警与变更审批 |
-| [Go SDK](https://github.com/tuxbuddy/ku-sdk) | HTTP 和 RPC 客户端、观察凭据校验和部署核对 |
-| [文档](https://github.com/tuxbuddy/ku) | 版本清单、部署模板、可编译的 SDK 示例 |
+| [服务端](https://github.com/tuxbuddy/kubuddy-service) | Hertz 路由、集群接入、权限、数据库、Kitex RPC 与 MCP |
+| [控制台](https://github.com/tuxbuddy/kubuddy-frontend) | Vue 资源管理、审计、告警与变更审批 |
+| [Go SDK](https://github.com/tuxbuddy/kubuddy-sdk) | HTTP 和 RPC 客户端、观察凭据校验和部署核对 |
+| [文档](https://github.com/tuxbuddy/kubuddy) | 版本清单、部署模板、可编译的 SDK 示例 |
 
 ## 发布系统接入
 
