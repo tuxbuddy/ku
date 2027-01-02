@@ -18,7 +18,7 @@ hero:
 
 <div class="kubuddy-intro">
   <div class="kubuddy-release">
-    <a href="/kubuddy/guide/versions.html">v0.10.1</a>
+    <a href="/kubuddy/guide/versions.html">v0.11.0</a>
     <p>镜像含同版控制台。试用需独立空库和测试集群。</p>
     <a href="/kubuddy/changelog/">版本记录 <span aria-hidden="true">→</span></a>
   </div>
@@ -43,11 +43,11 @@ hero:
 
 ## 从源码开始
 
-使用同一版本的服务端与控制台。通过镜像安装时无需单独构建前端。
+控制台与服务端各自发布镜像。请分别部署配套版本，通过同一域名访问页面和 API。
 
 ```sh
-git clone --branch v0.10.1 https://github.com/tuxbuddy/kubuddy-service.git
-git clone --branch v0.10.1 https://github.com/tuxbuddy/kubuddy-frontend.git
+git clone --branch v0.11.0 https://github.com/tuxbuddy/kubuddy-service.git
+git clone --branch v0.11.0 https://github.com/tuxbuddy/kubuddy-frontend.git
 ```
 
 [服务端](https://github.com/tuxbuddy/kubuddy-service) · [控制台](https://github.com/tuxbuddy/kubuddy-frontend) · [Go SDK](https://github.com/tuxbuddy/kubuddy-sdk) · [文档](https://github.com/tuxbuddy/kubuddy)

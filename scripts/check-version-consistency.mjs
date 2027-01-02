@@ -65,7 +65,11 @@ function checkInstallVersions(repos) {
   }
   check(versions, /kubuddy-sdk\/releases\/tag\/(go\/[^/)\s]+)/g, repos.go);
   check(quickstart, /kubuddy-frontend-(v[\d.]+)\.zip/g, repos.frontend);
-  check(deploy, /ghcr\.io\/tuxbuddy\/kubuddy-service:([^`\s]+)/g, repos.service);
+  for (const path of [quickstart, deploy]) {
+    check(path, /ghcr\.io\/tuxbuddy\/kubuddy-service:([^`\s]+)/g, repos.service);
+    check(path, /ghcr\.io\/tuxbuddy\/kubuddy-frontend:([^`\s]+)/g, repos.frontend);
+    check(path, /kubuddy-frontend\/blob\/([^/)\s]+)/g, repos.frontend);
+  }
   check(sdk, /kubuddy-service\/(?:releases\/tag|blob)\/([^/)\s]+)/g, repos.service);
   const moduleVersion = repos.go?.replace(/^go\//, '');
   check(sdk, /go get github\.com\/tuxbuddy\/kubuddy-sdk\/go@(\S+)/g, moduleVersion);
