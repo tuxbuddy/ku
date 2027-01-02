@@ -1,6 +1,102 @@
 {
   "releases": [
     {
+      "version": "v0.10.0",
+      "date": "2027-01-02",
+      "repos": {
+        "service": "v0.10.0",
+        "frontend": "v0.10.0",
+        "go": "go/v0.11.0",
+        "site": "v0.10.0"
+      },
+      "summary": "观察凭据支持按名白名单实时读取 ConfigMap 与目标 Deployment；根目录补充 MIT 许可证。",
+      "highlights": [
+        "观察凭据策略新增可选 `configMaps` 名称白名单（1 到 32 个合法名称，不重复），须与 `resources` 中的 `configmaps` 同时声明；旧策略行为不变。",
+        "新增非缓存的按名实时读取：`resource=configmaps` 只允许白名单内的 ConfigMap，返回 metadata 与 data 原样；`resource=deployments` 带 `name` 返回 uid、resourceVersion、generation、replicas、paused、目标容器镜像、imagePullSecrets 名称与 status 关键字段。",
+        "Go SDK go/v0.11.0 新增 `DeploymentObserver.GetConfigMap` 与 `GetLiveDeployment`，同步 observerconfig 与 kubuddy-observer 的校验。",
+        "根目录补充 MIT LICENSE 与 README 许可证节（tuxbuddy/kubuddy-service#156）。控制台 v0.10.0 与服务端同版，代码与接口不变。"
+      ]
+    },
+    {
+      "version": "v0.9.0",
+      "date": "2027-01-01",
+      "repos": {
+        "service": "v0.9.0",
+        "frontend": "v0.9.0",
+        "go": "go/v0.10.2",
+        "site": "v0.10.0"
+      },
+      "summary": "cluster_sync_scopes 改为原生 YAML 映射，配置文件与 Nacos 使用同一结构。",
+      "highlights": [
+        "`kubuddy.cluster_sync_scopes` 使用原生 YAML 映射（`live` 或资源列表）；不再接受 `KUBUDDY_CLUSTER_SYNC_SCOPES` 环境变量或内嵌 JSON 字符串，非法写法启动即拒载。",
+        "从 v0.8.0 升级需把已有范围改写为 YAML 映射并移除旧环境变量。控制台 v0.9.0 与服务端同版，代码与接口不变。"
+      ]
+    },
+    {
+      "version": "v0.8.0",
+      "date": "2027-01-01",
+      "repos": {
+        "service": "v0.8.0",
+        "frontend": "v0.8.0",
+        "go": "go/v0.10.2",
+        "site": "v0.10.0"
+      },
+      "summary": "HTTP 端口统一为 8080、RPC 端口统一为 9090，新增统一运维接口并移除旧探针路由。",
+      "highlights": [
+        "HTTP 主端口统一为 8080，Kitex RPC 统一为 9090；探针、指标与运维接口迁到 HTTP 8080，19095 只承载日志流与终端会话。",
+        "新增 `GET /healthz`、`/readyz`、`/version`、`/status` 运维接口，统一 `{code,data,message,trace_id}` 信封；移除主端口 `/ping` 与 19095 上的探针路由。",
+        "升级需同步调整 Service 端口、探针端口与 Prometheus 抓取端口。控制台 v0.8.0 与服务端同版，代码不变。"
+      ]
+    },
+    {
+      "version": "v0.6.9",
+      "date": "2026-12-31",
+      "repos": {
+        "service": "v0.6.9",
+        "frontend": "v0.6.9",
+        "go": "go/v0.10.2",
+        "site": "v0.10.0"
+      },
+      "summary": "修复多副本权限缓存跨实例失效与配置快照含 systemConfigs 时导入/差异预检 400。",
+      "highlights": [
+        "多副本权限缓存：新增 RBAC 表变更监听 worker，授权、撤权、禁用或删除用户后其它副本约 0.5 秒内失效本实例权限与菜单缓存。",
+        "配置快照导入：`systemConfigs.data` 支持任意 JSON，修复含 `systemConfigs` 的快照导入与差异预检返回 400。",
+        "控制台 v0.6.9 与服务端同版，代码与接口不变。"
+      ]
+    },
+    {
+      "version": "v0.6.8",
+      "date": "2026-12-31",
+      "repos": {
+        "service": "v0.6.8",
+        "frontend": "v0.6.8",
+        "go": "go/v0.10.2",
+        "site": "v0.10.0"
+      },
+      "summary": "修复配置备份导出 500、多副本系统配置缓存失效，以及控制台 kubeconfig token 导入与系统设置保存。",
+      "highlights": [
+        "配置备份导出：`keySecrets` 段不再查询不存在的 `deleted` 列，修复默认全段导出返回 500。",
+        "多副本部署：新增系统配置变更监听 worker，任一实例更新 `kb_system_config` 后其它副本约 2 秒内失效配置、菜单、OIDC 与 JWT 缓存。",
+        "控制台 v0.6.8：kubeconfig 使用 Bearer Token 时透传 `users[].user.token`；系统设置保存携带 `metadata.name`。"
+      ]
+    },
+    {
+      "version": "v0.6.7",
+      "date": "2026-12-30",
+      "repos": {
+        "service": "v0.6.7",
+        "frontend": "v0.6.7",
+        "go": "go/v0.10.2",
+        "site": "v0.10.0"
+      },
+      "summary": "滚动升级时可使用 Nacos 优雅摘流，先注销再等待旧连接排空。",
+      "highlights": [
+        "使用 Nacos 的实例可配置 `KUBUDDY_NACOS_DRAIN`：收到结束信号后先注销，等待期内继续处理发往旧地址的 HTTP 与 RPC 请求。",
+        "开启等待时 HTTP 与 RPC 监听都就绪后才发布注册地址；工作进程仍先停止后台任务并交还调度租约。升级需同时核对 Pod 终止宽限期。",
+        "从 v0.6.6 升级不涉及数据库结构、服务名、端口或客户端协议变更；控制台 v0.6.7 与服务端同版。"
+      ]
+    },
+    {
       "version": "v0.6.6",
       "date": "2026-12-29",
       "repos": {

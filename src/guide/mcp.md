@@ -46,7 +46,7 @@ Agent 的每次调用都以这把密钥的身份执行，因此它看到什么�
   "mcpServers": {
     "kubuddy": {
       "type": "http",
-      "url": "http://<服务端地址>:9090/mcp",
+      "url": "http://<服务端地址>:8080/mcp",
       "headers": {
         "Authorization": "Bearer <AK>.<SK>"
       }

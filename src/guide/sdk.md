@@ -7,10 +7,10 @@ description: 复用 NNS 与 Kitex 查询集群、缓存和变更计划，为发�
 
 从短名版本升级时，统一替换所有导入并运行 `go mod tidy` 和 `go test ./...`。旧项目可继续固定 `github.com/tuxbuddy/ku-sdk/go@v0.10.1`。仅切换包名无需重签有效凭据。按名称过滤的网关应允许 `kubuddy-sdk-go` 和 `kubuddy-sdk`，迁移期间保留旧客户端规则。
 
-Go 1.26 及以上版本可使用 [KuBuddy Go SDK go/v0.10.2](https://github.com/tuxbuddy/kubuddy-sdk/releases/tag/go/v0.10.2)。
+Go 1.26 及以上版本可使用 [KuBuddy Go SDK go/v0.11.0](https://github.com/tuxbuddy/kubuddy-sdk/releases/tag/go/v0.11.0)。
 
 ```bash
-go get github.com/tuxbuddy/kubuddy-sdk/go@v0.10.2
+go get github.com/tuxbuddy/kubuddy-sdk/go@v0.11.0
 ```
 
 按服务需要选择入口。
@@ -83,7 +83,7 @@ func TargetImage(ctx context.Context, reader *rpc.Reader, uid, ns, name, contain
 
 ## 为发布中心签发观察凭据
 
-请在所有副本部署 KuBuddy 服务端 [v0.6.6](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.6.6)。每项授权只允许一个集群、一个命名空间及最多 32 个 Deployment。把实际集群信息写入 `scope.json`，其中 `targets` 的键是 Deployment 名，值是要核对的容器名。
+请在所有副本部署 KuBuddy 服务端 [v0.10.0](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.10.0)。每项授权只允许一个集群、一个命名空间及最多 32 个 Deployment。把实际集群信息写入 `scope.json`，其中 `targets` 的键是 Deployment 名，值是要核对的容器名。
 
 ```json
 {
@@ -99,7 +99,7 @@ func TargetImage(ctx context.Context, reader *rpc.Reader, uid, ns, name, contain
 签发时必须显式指定 `resources` 并包含 `deployments`。只做部署核对时仅保留这一项。服务端 `policy.json` 是授权数组，即使只有一项也使用数组。
 
 ```bash
-go install github.com/tuxbuddy/kubuddy-sdk/go/cmd/kubuddy-observer@v0.10.2
+go install github.com/tuxbuddy/kubuddy-sdk/go/cmd/kubuddy-observer@v0.11.0
 
 # 仅适用于首次初始化。已有策略时按下文的追加方式操作。
 kubuddy-observer issue -init -scope scope.json -ttl 720h -out first
@@ -144,6 +144,14 @@ func LoadEvents(ctx context.Context, observer *rpc.DeploymentObserver, name, uid
     return events, nil
 }
 ```
+
+### 按名实时读取 ConfigMap 与 Deployment
+
+服务端 v0.10.0 与 Go SDK go/v0.11.0 起，观察凭据可以对白名单 ConfigMap 或 scope 内目标 Deployment 做非缓存的直接读取，用于与刚写入的快照做 resourceVersion 严格相等核验。
+
+- `GetConfigMap(ctx, name)：策略需在 resources 加入 configmaps，并在 configMaps 名单中登记该名字（1 到 32 个合法名称，不重复）。返回 metadata（name/namespace/uid/resourceVersion）与 data 原样。
+- `GetLiveDeployment(ctx, name)：name 必须是 targets 中已登记的 Deployment。返回 uid、resourceVersion、generation、replicas、paused、目标容器镜像、imagePullSecrets 名称与 status（observedGeneration、readyReplicas 等）。
+- 两者只读单个对象、不读同步缓存，失败时不会回落到缓存；SDK 会校验 cluster、namespace、name、UID 与 resourceVersion。
 
 ## 提交需审批的变更
 
@@ -239,7 +247,7 @@ kubuddy-observer verify -policy retired/policy.json -scope scope.json -client ne
 
 ## 参考
 
-- [可编译的 Go 适配示例](https://github.com/tuxbuddy/kubuddy-sdk/blob/go/v0.10.2/go/examples/integration/service.go)
-- [SDK 接入、错误处理与迁移](https://github.com/tuxbuddy/kubuddy-sdk/blob/go/v0.10.2/go/SERVICE_INTEGRATION.md)
-- [服务端策略、挂载和权限说明](https://github.com/tuxbuddy/kubuddy-service/blob/v0.6.6/docs/deployment-observer.md)
+- [可编译的 Go 适配示例](https://github.com/tuxbuddy/kubuddy-sdk/blob/go/v0.11.0/go/examples/integration/service.go)
+- [SDK 接入、错误处理与迁移](https://github.com/tuxbuddy/kubuddy-sdk/blob/go/v0.11.0/go/SERVICE_INTEGRATION.md)
+- [服务端策略、挂载和权限说明](https://github.com/tuxbuddy/kubuddy-service/blob/v0.10.0/docs/deployment-observer.md)
 - [版本与升级](/kubuddy/guide/versions.html)
