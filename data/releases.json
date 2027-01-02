@@ -1,6 +1,21 @@
 {
   "releases": [
     {
+      "version": "v0.10.1",
+      "date": "2027-01-02",
+      "repos": {
+        "service": "v0.10.1",
+        "frontend": "v0.10.1",
+        "go": "go/v0.11.0",
+        "site": "v0.10.1"
+      },
+      "summary": "观察凭据的实时 Deployment 读取改为按名限定的 list 查询，修复只有 list 权限的集群导入身份返回 50001。",
+      "highlights": [
+        "观察凭据 GetLiveDeployment 改为带 `fieldSelector=metadata.name` 的 list 读取（仍直接查 apiserver、不读同步缓存），只需要集群导入身份的 list 权限；翻页、UID 去重、resourceVersion 校验与字段脱敏规则不变。ConfigMap 读取保持单对象 GET。",
+        "控制台 v0.10.1 与服务端同版，代码、依赖与接口不变。"
+      ]
+    },
+    {
       "version": "v0.10.0",
       "date": "2027-01-02",
       "repos": {

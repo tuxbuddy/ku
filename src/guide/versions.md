@@ -4,18 +4,18 @@
 
 | 组件 | 发布 | 用途 |
 | --- | --- | --- |
-| 服务端 | [v0.10.0](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.10.0) | 二进制、校验文件与构建清单 |
-| 控制台 | [v0.10.0](https://github.com/tuxbuddy/kubuddy-frontend/releases/tag/v0.10.0) | 同版本控制台 ZIP，镜像用户已内置 |
+| 服务端 | [v0.10.1](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.10.1) | 二进制、校验文件与构建清单 |
+| 控制台 | [v0.10.1](https://github.com/tuxbuddy/kubuddy-frontend/releases/tag/v0.10.1) | 同版本控制台 ZIP，镜像用户已内置 |
 | Go SDK | [go/v0.11.0](https://github.com/tuxbuddy/kubuddy-sdk/releases/tag/go/v0.11.0) | Go 依赖使用 `v0.11.0` |
-| 官网 | [v0.10.0](https://github.com/tuxbuddy/kubuddy/releases/tag/v0.10.0) | 文档和部署模板 |
+| 官网 | [v0.10.1](https://github.com/tuxbuddy/kubuddy/releases/tag/v0.10.1) | 文档和部署模板 |
 
 ## 从短名版本迁移
 
 | 使用场景 | 迁移方法 |
 | --- | --- |
 | 旧仓库和书签 | 使用 `tuxbuddy/kubuddy`、`kubuddy-service`、`kubuddy-frontend`、`kubuddy-sdk`。在每个检出目录用 `git remote set-url origin` 指向对应新地址。原 `/ku/` 文档入口保留。 |
-| 镜像和发布文件 | 使用 `ghcr.io/tuxbuddy/kubuddy-service:v0.10.0`。旧镜像路径不提供重定向。v0.6.2、v0.6.3、v0.6.5 和 v0.6.6 仅更改仓库名，保留原标签和摘要。二进制和 ZIP 的新旧名称内容相同，分别使用对应的校验文件。历史版本按当时发布的名称下载。 |
-| Kubernetes 和 Nacos | 新装使用 `kubuddy-service`。已有短名实例保留原 Deployment、Pod 标签和选择器。若需沿用旧的默认 HTTP 注册名，显式设置 `NACOS_SERVICE_NAME=ku-service`。既有自定义名称保持原值。见[原位升级步骤](https://github.com/tuxbuddy/kubuddy-service/blob/v0.10.0/deploy/k8s-home/README.md#旧实例原位升级)。 |
+| 镜像和发布文件 | 使用 `ghcr.io/tuxbuddy/kubuddy-service:v0.10.1`。旧镜像路径不提供重定向。v0.6.2、v0.6.3、v0.6.5 和 v0.6.6 仅更改仓库名，保留原标签和摘要。二进制和 ZIP 的新旧名称内容相同，分别使用对应的校验文件。历史版本按当时发布的名称下载。 |
+| Kubernetes 和 Nacos | 新装使用 `kubuddy-service`。已有短名实例保留原 Deployment、Pod 标签和选择器。若需沿用旧的默认 HTTP 注册名，显式设置 `NACOS_SERVICE_NAME=ku-service`。既有自定义名称保持原值。见[原位升级步骤](https://github.com/tuxbuddy/kubuddy-service/blob/v0.10.1/deploy/k8s-home/README.md#旧实例原位升级)。 |
 | Go 客户端 | 旧路径固定 `github.com/tuxbuddy/ku-sdk/go@v0.10.1`，请勿在旧路径使用 `@latest`。迁移时替换全部导入，更新模块版本并重新编译。见[接入指南](/kubuddy/guide/sdk.html)。 |
 
 保留原配置、控制台目录、数据库备份和镜像摘要。切勿让两套工作负载共用一个库。更名不修改 API 组、RPC 注册名 `kubuddy-rpc`、数据库结构或凭据格式。

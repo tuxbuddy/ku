@@ -83,7 +83,7 @@ func TargetImage(ctx context.Context, reader *rpc.Reader, uid, ns, name, contain
 
 ## 为发布中心签发观察凭据
 
-请在所有副本部署 KuBuddy 服务端 [v0.10.0](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.10.0)。每项授权只允许一个集群、一个命名空间及最多 32 个 Deployment。把实际集群信息写入 `scope.json`，其中 `targets` 的键是 Deployment 名，值是要核对的容器名。
+请在所有副本部署 KuBuddy 服务端 [v0.10.1](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.10.1)。每项授权只允许一个集群、一个命名空间及最多 32 个 Deployment。把实际集群信息写入 `scope.json`，其中 `targets` 的键是 Deployment 名，值是要核对的容器名。
 
 ```json
 {
@@ -147,7 +147,7 @@ func LoadEvents(ctx context.Context, observer *rpc.DeploymentObserver, name, uid
 
 ### 按名实时读取 ConfigMap 与 Deployment
 
-服务端 v0.10.0 与 Go SDK go/v0.11.0 起，观察凭据可以对白名单 ConfigMap 或 scope 内目标 Deployment 做非缓存的直接读取，用于与刚写入的快照做 resourceVersion 严格相等核验。
+服务端 v0.10.0 与 Go SDK go/v0.11.0 起（v0.10.1 修复只有 list 权限的集群），观察凭据可以对白名单 ConfigMap 或 scope 内目标 Deployment 做非缓存的直接读取，用于与刚写入的快照做 resourceVersion 严格相等核验。
 
 - `GetConfigMap(ctx, name)：策略需在 resources 加入 configmaps，并在 configMaps 名单中登记该名字（1 到 32 个合法名称，不重复）。返回 metadata（name/namespace/uid/resourceVersion）与 data 原样。
 - `GetLiveDeployment(ctx, name)：name 必须是 targets 中已登记的 Deployment。返回 uid、resourceVersion、generation、replicas、paused、目标容器镜像、imagePullSecrets 名称与 status（observedGeneration、readyReplicas 等）。
@@ -249,5 +249,5 @@ kubuddy-observer verify -policy retired/policy.json -scope scope.json -client ne
 
 - [可编译的 Go 适配示例](https://github.com/tuxbuddy/kubuddy-sdk/blob/go/v0.11.0/go/examples/integration/service.go)
 - [SDK 接入、错误处理与迁移](https://github.com/tuxbuddy/kubuddy-sdk/blob/go/v0.11.0/go/SERVICE_INTEGRATION.md)
-- [服务端策略、挂载和权限说明](https://github.com/tuxbuddy/kubuddy-service/blob/v0.10.0/docs/deployment-observer.md)
+- [服务端策略、挂载和权限说明](https://github.com/tuxbuddy/kubuddy-service/blob/v0.10.1/docs/deployment-observer.md)
 - [版本与升级](/kubuddy/guide/versions.html)

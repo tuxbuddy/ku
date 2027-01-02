@@ -6,6 +6,7 @@ title: 版本发布记录
 
 | 发布 | 日期 | 服务端与控制台 | Go SDK |
 | --- | --- | --- | --- |
+| [v0.10.1](/kubuddy/changelog/v0.10.1.html) | 2027-01-02 | v0.10.1 · v0.10.1 | go/v0.11.0 |
 | [v0.10.0](/kubuddy/changelog/v0.10.0.html) | 2027-01-02 | v0.10.0 · v0.10.0 | go/v0.11.0 |
 | [v0.9.0](/kubuddy/changelog/v0.9.0.html) | 2027-01-01 | v0.9.0 · v0.9.0 | go/v0.10.2 |
 | [v0.8.0](/kubuddy/changelog/v0.8.0.html) | 2027-01-01 | v0.8.0 · v0.8.0 | go/v0.10.2 |

@@ -4,7 +4,7 @@
 
 ## 选择部署方式
 
-发布镜像 `ghcr.io/tuxbuddy/kubuddy-service:v0.10.0` 支持 Linux amd64 和 arm64，内含同版本控制台。请按镜像摘要固定部署。二进制部署请校验 [服务端 v0.10.0](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.10.0) 和 [控制台 v0.10.0](https://github.com/tuxbuddy/kubuddy-frontend/releases/tag/v0.10.0) 的下载文件。
+发布镜像 `ghcr.io/tuxbuddy/kubuddy-service:v0.10.1` 支持 Linux amd64 和 arm64，内含同版本控制台。请按镜像摘要固定部署。二进制部署请校验 [服务端 v0.10.1](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.10.1) 和 [控制台 v0.10.1](https://github.com/tuxbuddy/kubuddy-frontend/releases/tag/v0.10.1) 的下载文件。
 
 已有实例请先更新部署和回退脚本中的镜像地址。将 `ghcr.io/tuxbuddy/ku-service` 换成 `ghcr.io/tuxbuddy/kubuddy-service`，保留 v0.6.2、v0.6.3、v0.6.5 或 v0.6.6 对应的标签和摘要。旧镜像路径不提供重定向。
 
@@ -16,13 +16,13 @@
 
 ## Kubernetes
 
-以下命令用于新安装。从旧模板升级时，给渲染命令加上 `KUBUDDY_LEGACY_NAMES=1`，保持已有的 Deployment 名、Pod 标签和选择器。如果启用了 Nacos 并沿用旧的默认 HTTP 注册名，请显式设置 `NACOS_SERVICE_NAME=ku-service`。已有自定义名称保持原值。先[核对原位升级步骤](https://github.com/tuxbuddy/kubuddy-service/blob/v0.10.0/deploy/k8s-home/README.md#旧实例原位升级)，避免让两个工作负载共用一个库。
+以下命令用于新安装。从旧模板升级时，给渲染命令加上 `KUBUDDY_LEGACY_NAMES=1`，保持已有的 Deployment 名、Pod 标签和选择器。如果启用了 Nacos 并沿用旧的默认 HTTP 注册名，请显式设置 `NACOS_SERVICE_NAME=ku-service`。已有自定义名称保持原值。先[核对原位升级步骤](https://github.com/tuxbuddy/kubuddy-service/blob/v0.10.1/deploy/k8s-home/README.md#旧实例原位升级)，避免让两个工作负载共用一个库。
 
-1. 为当前环境选择正确的集群上下文，准备 `kubuddy` 命名空间。将环境变量文件作为 `kubuddy-install` Secret 注入。示例在[部署模板说明](https://github.com/tuxbuddy/kubuddy-service/blob/v0.10.0/deploy/k8s-home/README.md)。
+1. 为当前环境选择正确的集群上下文，准备 `kubuddy` 命名空间。将环境变量文件作为 `kubuddy-install` Secret 注入。示例在[部署模板说明](https://github.com/tuxbuddy/kubuddy-service/blob/v0.10.1/deploy/k8s-home/README.md)。
 2. 在已核验的服务端源代码目录中，设置 `DIGEST` 为镜像的多架构摘要，执行下列命令。
 
 ```sh
-./scripts/render-deploy-manifest.sh v0.10.0 "$DIGEST" kubuddy.yaml
+./scripts/render-deploy-manifest.sh v0.10.1 "$DIGEST" kubuddy.yaml
 kubectl apply -f kubuddy.yaml
 kubectl -n kubuddy rollout status deployment/kubuddy-service
 kubectl -n kubuddy port-forward service/kubuddy 8080:8080 19095:19095
@@ -33,7 +33,7 @@ kubectl -n kubuddy port-forward service/kubuddy 8080:8080 19095:19095
 
 ## 二进制与反向代理
 
-使用[同版本配置](https://github.com/tuxbuddy/kubuddy-service/blob/v0.10.0/etc/config.yaml)，把 `STATIC_LOCATIONS` 指向含 `index.html` 的目录。以非特权用户执行 `./kubuddy-linux-amd64 -config ./etc/config.yaml`，按主机平台替换文件名。
+使用[同版本配置](https://github.com/tuxbuddy/kubuddy-service/blob/v0.10.1/etc/config.yaml)，把 `STATIC_LOCATIONS` 指向含 `index.html` 的目录。以非特权用户执行 `./kubuddy-linux-amd64 -config ./etc/config.yaml`，按主机平台替换文件名。
 
 | 端口 | 内容 | 建议 |
 | --- | --- | --- |

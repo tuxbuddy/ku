@@ -40,7 +40,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: tuxbuddy/kubuddy-service
-          ref: v0.10.0
+          ref: v0.10.1
           path: .published-service
           persist-credentials: false
           sparse-checkout: |
