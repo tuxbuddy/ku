@@ -14,7 +14,7 @@ KUBUDDY_ADMIN_DEFAULT_PASSWORD=<新建随机管理员密码，最多 72 字节>
 
 ## 分别启动服务端与控制台
 
-从 v0.11.0 开始，后端镜像只提供 API 和运维接口。以下示例让浏览器通过同一个本机端口访问两个容器。只有后端读取 `install.env`。下载并核对[示例网关配置](https://github.com/tuxbuddy/kubuddy-frontend/blob/v0.11.0/scripts/deploy/local-gateway.conf) 后启动。
+从 v0.11.0 开始，后端镜像只提供 API 和运维接口。以下示例让浏览器通过同一个本机端口访问两个容器。只有后端读取 `install.env`。前端镜像需要包读取权限。请先登录 `ghcr.io`，也可用下文的公开 ZIP 和对应前端源码中的 `scripts/deploy/Dockerfile` 与 `nginx.conf` 构建本地镜像，替换示例中的前端镜像名。下载并核对[示例网关配置](https://github.com/tuxbuddy/kubuddy-frontend/blob/v0.11.0/scripts/deploy/local-gateway.conf) 后启动。
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/tuxbuddy/kubuddy-frontend/v0.11.0/scripts/deploy/local-gateway.conf -o local-gateway.conf
@@ -42,6 +42,16 @@ unzip kubuddy-frontend-v0.11.0.zip -d public
 ```
 
 按[部署指南](/kubuddy/guide/deploy.html)获取服务端配置文件，设置以上环境变量并启动对应二进制。使用独立的静态服务提供 `public`，在同一域名下[分流页面与 API](https://github.com/tuxbuddy/kubuddy-frontend/blob/v0.11.0/scripts/deploy/README.md)。
+
+如果无法直接拉取控制台镜像，可在对应标签的前端源码目录中准备校验通过的 ZIP，执行以下命令，再将上方的控制台镜像名换为 `kubuddy-frontend-local:v0.11.0`。
+
+```sh
+ctx=$(mktemp -d)
+cp scripts/deploy/Dockerfile scripts/deploy/nginx.conf "$ctx/"
+unzip -q kubuddy-frontend-v0.11.0.zip -d "$ctx/public"
+docker build -t kubuddy-frontend-local:v0.11.0 "$ctx"
+./scripts/deploy/smoke.sh kubuddy-frontend-local:v0.11.0 "$ctx/public"
+```
 
 ## 从源码构建
 

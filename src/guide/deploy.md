@@ -28,7 +28,7 @@ kubectl -n kubuddy rollout status deployment/kubuddy-service
 kubectl -n kubuddy get service kubuddy
 ```
 
-3. 从对应的控制台仓库运行[独立部署脚本](https://github.com/tuxbuddy/kubuddy-frontend/blob/v0.11.0/scripts/deploy/README.md)，将 `FRONTEND_DIGEST` 设置为前端镜像的多架构摘要。新建入口时替换示例域名、入口类型和证书名。
+3. 从对应的控制台仓库运行[独立部署脚本](https://github.com/tuxbuddy/kubuddy-frontend/blob/v0.11.0/scripts/deploy/README.md)，将 `FRONTEND_DIGEST` 设置为前端镜像的多架构摘要。新建入口时替换示例域名、入口类型和证书名。拉取私有包时追加 `--pull-secret` 指定已有的仓库凭据，也可先同步到内部仓库并核对摘要。无包读取权限时可按[快速开始](/kubuddy/guide/quickstart.html)使用公开 ZIP 构建独立前端镜像。
 
 ```sh
 python3 scripts/deploy/render.py --namespace kubuddy \
